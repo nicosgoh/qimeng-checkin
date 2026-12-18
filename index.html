@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>点亮满天星 · 启蒙运动 2027 新春晚宴</title>
 <meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#f6efe3;--paper2:#efe4d1;--red:#9e2a1c;--red2:#7f1d12;--ink:#3b2a22;--muted:#8a7766;--gold:#e9b949;--line:#e2d3bb}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -79,29 +81,81 @@ td button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid v
 .panel textarea{width:100%;height:120px;font:12px ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:8px}
 .small{font-size:13px;color:var(--muted);line-height:1.6}
 
+/* ---------- 工作人员页：分组 ---------- */
+.grp{background:#fff;border:1.5px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.gh{display:flex;align-items:center;gap:12px;width:100%;background:none;border:0;padding:14px 16px;text-align:left;color:var(--ink)}
+.gh:hover{background:#fdf8f0}
+.gh .gname{font-size:17px;font-weight:700;color:var(--red);min-width:6.5em}
+.gh .gmeta{flex:1;font-size:13px;color:var(--muted);line-height:1.5}
+.gh .gmeta b{color:var(--ink)}
+.gh .chev{font-size:22px;color:var(--muted);transition:transform .2s;line-height:1}
+.grp.open .chev{transform:rotate(90deg)}
+.gb{display:none;border-top:1px solid #f1e8da}
+.grp.open .gb{display:block}
+.pr{padding:11px 16px;border-bottom:1px solid #f5ede0}
+.pm{display:flex;align-items:center;gap:10px}
+.pn{flex:1;font-size:15px;line-height:1.5}
+.pn .lot{font-family:ui-monospace,Menlo,monospace;color:var(--red);font-size:13px;margin:0 6px}
+.pm button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--red);background:#fff;color:var(--red);white-space:nowrap}
+.party{list-style:none;margin:6px 0 2px 6px;padding-left:14px;border-left:2px solid #f0e2cc}
+.party li{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.party .ok{color:var(--red);font-family:ui-monospace,Menlo,monospace;font-size:13px;white-space:nowrap}
+.party .wait{color:var(--muted);font-size:12px;white-space:nowrap}
+.party .x{color:#8a5a00;font-size:12px}
+.gadd{display:block;width:calc(100% - 32px);margin:10px 16px 14px;border:1.5px dashed var(--line);background:none;color:var(--muted);border-radius:10px;padding:10px;font-size:14px}
+.gadd:hover{border-color:var(--red);color:var(--red)}
+.empty{padding:14px 16px;color:var(--muted);font-size:14px}
+mark{background:#ffe3a0;color:inherit;border-radius:3px;padding:0 1px}
+details.panel summary{cursor:pointer;list-style:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary::after{content:"  ›";color:var(--muted)}
+details.panel[open] summary::after{content:"  ⌄"}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.gh .gname{min-width:5em}}
+
 /* ---------- 大屏幕 ---------- */
-#screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 110%,#3a0f0a 0,#16070a 45%,#07040c 100%);overflow:hidden;color:#f6e7c8}
+#screen{position:fixed;inset:0;background:radial-gradient(ellipse 125% 78% at 50% 120%,#7a2a12 0,#46120f 24%,#1d0a16 55%,#08060f 100%);overflow:hidden;color:#f6e7c8}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.title{position:absolute;top:4vh;left:0;right:0;text-align:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;pointer-events:none}
-.title h1{font-size:5.2vh;letter-spacing:.4vh;color:#f3d08a;text-shadow:0 0 2vh rgba(233,185,73,.35)}
-.title p{font-size:2vh;color:#cfb68a;margin-top:1vh;letter-spacing:.3vh}
-.count{position:absolute;right:3vw;top:4vh;text-align:right;font-family:"Songti SC","STSong",serif}
-.count b{font-size:7vh;color:var(--gold);display:block;line-height:1}
-.count span{font-size:1.9vh;color:#cfb68a}
-.toast{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;font-family:"Songti SC","STSong",serif;opacity:0;transition:opacity .5s}
-.toast.show{opacity:1}
-.toast .n{font-size:4.6vh;color:#fff3d6}
-.toast .w{font-size:2.4vh;color:var(--gold);margin-top:.6vh}
-.toast .c{font-size:1.8vh;color:#bfa67c;margin-top:.4vh}
-.ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:.15;transition:opacity .3s}
+.title,.count b,#idle,.toast .n,#lotto{font-family:"Noto Serif SC","Songti SC","STSong",serif}
+.title{position:absolute;top:3.6vh;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .6s,transform .6s}
+.title.swap{opacity:0;transform:translateY(-1.2vh)}
+.title h1{display:inline-block;font-size:6.2vh;font-weight:900;letter-spacing:.7vh;line-height:1.25;
+  background:linear-gradient(100deg,#b07a2a 0%,#f5d68e 22%,#fff6dc 36%,#ecc067 52%,#b07a2a 70%,#f5d68e 86%,#fff6dc 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2.4vh rgba(240,170,70,.38));animation:sheen 10s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.title p{font-size:2.05vh;color:#dcc398;margin-top:1.3vh;letter-spacing:.55vh;display:flex;align-items:center;justify-content:center;gap:1.8vh}
+.title p::before,.title p::after{content:"";width:9vh;height:1px;background:linear-gradient(90deg,transparent,#c9a25c,transparent)}
+.count{position:absolute;right:3.4vw;top:3.4vh;text-align:right;pointer-events:none}
+.count b{font-weight:900;font-size:8.4vh;line-height:1;display:block;background:linear-gradient(180deg,#fff6dc 0%,#f0c868 58%,#b07a2a 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1.8vh rgba(240,185,80,.5))}
+.count b.bump{animation:bump .8s ease}
+@keyframes bump{30%{transform:scale(1.2)}}
+.count span{font-size:1.9vh;color:#dcc398;letter-spacing:.35vh}
+#idle{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:3.4vh;color:#f0dcb2;letter-spacing:.7vh;line-height:1.9;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#idle.show{opacity:.85;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.4}}
+.toast{position:absolute;left:50%;bottom:6.5vh;transform:translate(-50%,2.5vh) scale(.97);min-width:38vh;max-width:80vw;padding:2.2vh 7vh 2.6vh;text-align:center;border-radius:2.4vh;
+  background:linear-gradient(180deg,rgba(84,26,16,.66),rgba(26,10,18,.66));border:1px solid rgba(240,190,90,.5);
+  box-shadow:inset 0 0 0 .45vh rgba(240,190,90,.06),0 1.6vh 6vh rgba(0,0,0,.5),0 0 8vh rgba(240,140,60,.26);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast .wl{font-size:1.7vh;letter-spacing:.9vh;color:#f0c868}
+.toast .n{font-weight:900;font-size:5.6vh;line-height:1.25;margin-top:.8vh;color:#fff6e0;text-shadow:0 0 2.4vh rgba(255,200,110,.5)}
+.toast .w{font-size:2.7vh;color:#f5d68e;margin-top:.5vh;letter-spacing:.3vh}
+.toast .w:empty{display:none}
+.toast .c{display:inline-block;margin-top:1.3vh;font-size:1.6vh;color:#ead6ad;border:1px solid rgba(240,190,90,.38);border-radius:999px;padding:.35vh 1.6vh;letter-spacing:.25vh}
+.ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:.12;transition:opacity .3s;z-index:5}
 .ctrl:hover{opacity:1}
 .ctrl button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#f6e7c8;border-radius:999px;padding:8px 14px;font-size:13px}
-#lotto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,4,12,.78);font-family:"Songti SC","STSong",serif}
-#lotto .lab{font-size:2.6vh;color:#cfb68a;letter-spacing:.5vh}
-#lotto .num{font-family:ui-monospace,Menlo,monospace;font-size:16vh;color:var(--gold);text-shadow:0 0 4vh rgba(233,185,73,.5);line-height:1.1;margin-top:2vh}
-#lotto .who{font-size:5vh;color:#fff3d6;margin-top:1vh;min-height:6vh}
-#lotto .who2{font-size:2.2vh;color:#cfb68a;min-height:3vh}
-#lotto .close{margin-top:5vh;background:none;border:1px solid rgba(255,255,255,.3);color:#cfb68a;border-radius:999px;padding:8px 18px}
+#lotto{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 46%,#6e1c10 0,#2a0a10 45%,#08050c 100%)}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#lotto .lab{font-size:2.8vh;color:#f0c868;letter-spacing:1.2vh;display:flex;align-items:center;gap:2vh}
+#lotto .lab::before,#lotto .lab::after{content:"";width:10vh;height:1px;background:linear-gradient(90deg,transparent,#d9ad5c,transparent)}
+#lotto .num{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:18vh;line-height:1.1;margin-top:2vh;
+  background:linear-gradient(180deg,#fff6dc 0%,#f0c868 55%,#b07a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4vh rgba(240,180,70,.55))}
+#lotto .who{font-size:6vh;font-weight:900;color:#fff6e0;margin-top:1.2vh;min-height:7vh;text-shadow:0 0 3vh rgba(255,200,110,.5)}
+#lotto .who2{font-size:2.3vh;color:#dcc398;min-height:3vh;letter-spacing:.3vh}
+#lotto .close{margin-top:5vh;background:none;border:1px solid rgba(255,255,255,.3);color:#dcc398;border-radius:999px;padding:8px 18px;position:relative}
 #dlg{position:fixed;inset:0;z-index:80;background:rgba(30,15,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 #dlg .box{background:#fff;border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 #dlg .box b{display:block;font-size:17px;margin-bottom:6px}
@@ -162,16 +216,17 @@ td button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid v
         <option value="walk">要收钱</option>
         <option value="none">没报名</option>
       </select>
+      <button id="openAll">全部展开</button><button id="closeAll">全部收起</button>
       <button class="act" id="addWalk">＋ 现场加人</button>
     </div>
-    <table><thead><tr><th>期数</th><th>名字</th><th>状态</th><th>人数</th><th>抽奖号码</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+    <div id="groups"></div>
 
-    <div class="panel">
-      <b>导入报名资料</b>
+    <details class="panel">
+      <summary><b>导入报名资料</b> <span class="small">（报名截止后用一次）</span></summary>
       <p class="small">报名截止后，在 Lark 的 Results 导出 CSV，打开文件全选复制，贴在下面再按导入。会换掉旧的报名资料，签到记录不受影响。电话号码只会存成加密后的值。</p>
       <textarea id="csv" placeholder="把 CSV 内容贴在这里"></textarea>
       <div class="toolbar" style="margin-top:8px"><button class="act" id="doImport">导入</button><span class="small" id="importMsg"></span></div>
-    </div>
+    </details>
     <div class="panel">
       <b>测试工具</b>
       <p class="small">晚宴前测试用。正式开始前按「清空签到」。</p>
@@ -183,9 +238,10 @@ td button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid v
 <!-- ================= 大屏幕 ================= -->
 <main id="screen" class="hidden">
   <canvas id="sky"></canvas>
-  <div class="title"><h1>聚是一团火，散是满天星</h1><p>启蒙运动 · 2027 新春晚宴</p></div>
+  <div class="title"><h1>聚是一团火，散是满天星</h1><p>启蒙运动 · 2027 丁未年 新春晚宴</p></div>
   <div class="count"><b id="cnt">0</b><span>颗星回家了</span></div>
-  <div class="toast" id="toast"><div class="n"></div><div class="w"></div><div class="c"></div></div>
+  <div id="idle">灯亮着，位子留好了<br>等你回家</div>
+  <div class="toast" id="toast"><div class="wl">✦ 欢迎回家 ✦</div><div class="n"></div><div class="w"></div><div class="c"></div></div>
   <div class="ctrl">
     <button id="bGather">🔥 聚成一团火（F）</button>
     <button id="bScatter">✨ 散成满天星（S）</button>
@@ -193,6 +249,7 @@ td button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid v
     <button id="bFull">全屏</button>
   </div>
   <div id="lotto" class="hidden">
+    <canvas id="confetti"></canvas>
     <div class="lab">新春抽奖</div>
     <div class="num" id="lnum">000</div>
     <div class="who" id="lwho"></div>
@@ -253,7 +310,7 @@ function ask(title, desc, fields){
     const d=document.getElementById('dlg');
     document.getElementById('dt').textContent=title; document.getElementById('dd').textContent=desc||'';
     document.getElementById('df').innerHTML=fields.map((f,i)=>f.options
-      ? `<label>${esc(f.label)}</label><select id="f${i}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
+      ? `<label>${esc(f.label)}</label><select id="f${i}">${f.options.map(o=>`<option value="${esc(o)}"${o===f.value?' selected':''}>${esc(f.show?f.show(o):o)}</option>`).join('')}</select>`
       : `<label>${esc(f.label)}</label><input type="text" id="f${i}" value="${esc(f.value||'')}" placeholder="${esc(f.ph||'')}">`).join('');
     d.classList.remove('hidden');
     const done=v=>{d.classList.add('hidden');res(v);};
@@ -391,16 +448,22 @@ const P = {
 };
 
 /* =================== 工作人员页 =================== */
+const GROUPS = [...COHORTS, STAFF, GUEST];
+const groupOf = c => GROUPS.includes(c) ? c : GUEST;
+const gLabel = g => g===STAFF ? '启蒙家工作人员' : g===GUEST ? '其他（朋友/家人）' : g;
+const pad = n => String(n).padStart(3,'0');
 const S = {
-  ready:false, pin:'', members:[], regs:[],
+  ready:false, pin:'', members:[], regs:[], opened:new Set(), view:[],
   async open(){
     if(this.ready) return this.render();
     const saved = ss.getItem('qm_pin');
     if(saved && await this.tryPin(saved)) return;
-    document.getElementById('pinGo').onclick = async () => {
+    const go = async () => {
       const v = document.getElementById('pin').value.trim();
       if(!(await this.tryPin(v))) document.getElementById('pinErr').textContent = 'PIN 不对，或者网络有问题。';
     };
+    document.getElementById('pinGo').onclick = go;
+    document.getElementById('pin').onkeydown = e => { if(e.key==='Enter') go(); };
   },
   async tryPin(pin){
     try{
@@ -424,38 +487,70 @@ const S = {
   status(x){
     if(x.c && ((x.c.walkin && !x.c.paid) || x.c.unpaid)) return ['walk','已签到 · 要收钱'];
     if(x.c) return ['in','已签到'];
-    if(x.r) return ['reg','已报名'];
+    if(x.r) return ['reg','已报名，还没到'];
     return ['','没报名'];
   },
+  /* 这一家：报名的人在最前面，下面是报名时填的家人朋友，再加上现场多来的 */
+  partyOf(x){
+    const got = new Map(((x.c&&x.c.people)||[]).map(p=>[norm(p.name),p]));
+    const reg = [x.name, ...((x.r&&x.r.guests)||[])], regSet = new Set(reg.map(norm));
+    const names = [...reg]; ((x.c&&x.c.people)||[]).forEach(p=>{ if(!regSet.has(norm(p.name))) names.push(p.name); });
+    const seen = new Set();
+    return names.filter(n=>{ const k=norm(n); if(seen.has(k)) return false; seen.add(k); return true; })
+      .map(n=>({name:n, p:got.get(norm(n)), extra:!regSet.has(norm(n))}));
+  },
+  owe(c){ return c ? (c.walkin && !c.paid ? c.people.length : (c.unpaid||0)) : 0; },
   render(){
     if(!this.ready) return;
     const rows = this.rows(), L = load();
     const regCount = this.regs.reduce((a,r)=>a+1+(r.guests||[]).length,0);
     const inPeople = L.checkins.reduce((a,c)=>a+c.people.length,0);
-    const owe = L.checkins.reduce((a,c)=>a+(c.walkin&&!c.paid?c.people.length:(c.unpaid||0)),0);
+    const owe = L.checkins.reduce((a,c)=>a+this.owe(c),0);
     document.getElementById('stats').innerHTML =
       `<div class="stat"><b>${inPeople}</b><span>已到场人数</span></div>
        <div class="stat"><b>${regCount}</b><span>报名人数（含家人朋友）</span></div>
        <div class="stat"><b>${L.checkins.length}</b><span>已签到的家庭</span></div>
        <div class="stat"><b>${owe}</b><span>要收钱的人数（RM${owe*88}）</span></div>`;
-    if(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tb')) return;
-    const q = norm(document.getElementById('sq').value), f = document.getElementById('sf').value;
-    const list = rows.filter(x => {
-      if(q && !norm(x.name).includes(q) && !(x.c&&x.c.people.some(p=>norm(p.name).includes(q))) && !(x.r&&(x.r.guests||[]).some(g=>norm(g).includes(q)))) return false;
-      const [k] = this.status(x);
+    const raw = document.getElementById('sq').value.trim().toLowerCase(), q = norm(raw), f = document.getElementById('sf').value;
+    const filtering = !!q || f!=='all';
+    const hl = s => { const t = String(s), i = raw ? t.toLowerCase().indexOf(raw) : -1;
+      return i<0 ? esc(t) : esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+raw.length))+'</mark>'+esc(t.slice(i+raw.length)); };
+    const hit = x => !q || norm(x.name).includes(q) || this.partyOf(x).some(p=>norm(p.name).includes(q));
+    const pass = x => { const [k] = this.status(x);
       if(f==='reg') return k==='reg'; if(f==='in') return k==='in'||k==='walk'; if(f==='walk') return k==='walk'; if(f==='none') return k==='';
-      return true;
-    });
-    document.getElementById('tb').innerHTML = list.map((x,i) => {
-      const [k,label] = this.status(x);
-      const n = x.c ? x.c.people.length : (x.r ? 1+(x.r.guests||[]).length : '');
-      const nums = x.c ? x.c.people.map(p=>String(p.lotto).padStart(3,'0')).join(' ') : '';
-      let btn = !x.c ? `<button data-i="${i}" data-a="in">帮他签到</button>` : (k==='walk' ? `<button data-i="${i}" data-a="paid">已收钱</button>` : `<button data-i="${i}" data-a="more">加人</button>`);
-      return `<tr><td>${esc(short(x.cohort))}</td><td>${esc(x.name)}${x.r&&x.r.guests&&x.r.guests.length?`<div class="small">+ ${x.r.guests.map(esc).join('、')}</div>`:''}</td>
-        <td><span class="pill ${k}">${label}</span></td><td>${n}</td><td class="small">${nums}</td><td>${btn}</td></tr>`;
+      return true; };
+    const order = {walk:0, reg:1, in:2, '':3};
+    this.view = [];
+    const person = x => {
+      const i = this.view.push(x)-1, [k,label] = this.status(x), party = this.partyOf(x), me = party[0], others = party.slice(1);
+      const btn = !x.c ? `<button data-i="${i}" data-a="in">帮他签到</button>` : (k==='walk' ? `<button data-i="${i}" data-a="paid">已收钱</button>` : `<button data-i="${i}" data-a="more">加人</button>`);
+      return `<div class="pr"><div class="pm"><div class="pn">${hl(x.name)}${me.p?`<span class="lot">${pad(me.p.lotto)}</span>`:''} <span class="pill ${k}">${label}</span></div>${btn}</div>
+        ${others.length?`<ul class="party">${others.map(o=>`<li><span>${hl(o.name)}${o.extra&&x.r?' <span class="x">现场加</span>':''}</span>${o.p?`<span class="ok">✓ ${pad(o.p.lotto)}</span>`:`<span class="wait">还没到</span>`}</li>`).join('')}</ul>`:''}</div>`;
+    };
+    const html = GROUPS.map(g => {
+      const all = rows.filter(x=>groupOf(x.cohort)===g);
+      const shown = all.filter(x=>hit(x)&&pass(x)).sort((a,b)=>(order[this.status(a)[0]]-order[this.status(b)[0]]) || a.name.localeCompare(b.name));
+      if(filtering && !shown.length) return '';
+      const inN = all.reduce((a,x)=>a+(x.c?x.c.people.length:0),0);
+      const regs = all.filter(x=>x.r), regP = regs.reduce((a,x)=>a+1+(x.r.guests||[]).length,0);
+      const memN = this.members.filter(m=>m.cohort===g).length;
+      const gOwe = all.reduce((a,x)=>a+this.owe(x.c),0);
+      const open = filtering || this.opened.has(g);
+      return `<section class="grp${open?' open':''}">
+        <button class="gh" data-g="${esc(g)}"><span class="gname">${esc(gLabel(g))}</span>
+          <span class="gmeta">已到 <b>${inN}</b> 人 · 报名 <b>${regs.length}</b> 份（${regP} 人）${memN?` · 名单 ${memN} 人`:''}</span>
+          ${gOwe?`<span class="pill walk">要收 ${gOwe} 人</span>`:''}<span class="chev">›</span></button>
+        <div class="gb">${shown.map(person).join('') || '<div class="empty">还没有人。</div>'}
+          <button class="gadd" data-add="${esc(g)}">＋ 在「${esc(gLabel(g))}」现场加人</button></div>
+      </section>`;
     }).join('');
-    document.querySelectorAll('#tb button').forEach(b => b.onclick = async () => {
-      const x = list[+b.dataset.i];
+    document.getElementById('groups').innerHTML = html || '<div class="panel small">找不到符合的人。可以按「＋ 现场加人」把他加进来。</div>';
+    document.querySelectorAll('#groups .gh').forEach(b => b.onclick = () => {
+      const g = b.dataset.g; if(filtering) return; this.opened.has(g) ? this.opened.delete(g) : this.opened.add(g); this.render();
+    });
+    document.querySelectorAll('#groups .gadd').forEach(b => b.onclick = () => addPerson(b.dataset.add));
+    document.querySelectorAll('#groups .pm button').forEach(b => b.onclick = async () => {
+      const x = this.view[+b.dataset.i];
       try{
         if(b.dataset.a==='paid'){ await rpc('staff_paid', {p_pin:this.pin, p_id:x.c.id}); }
         else if(b.dataset.a==='more'){
@@ -474,15 +569,19 @@ const S = {
     });
   }
 };
-document.getElementById('sq').oninput = () => S.render();
-document.getElementById('sf').onchange = () => S.render();
-document.getElementById('addWalk').onclick = async () => {
-  const v = await ask('现场加人', '名单里没有的人，在这里加。', [{label:'身份', options:[...COHORTS, STAFF, GUEST]},{label:'名字'},{label:'还有谁一起来？用逗号分开，没有就留空'}]);
+async function addPerson(group){
+  const v = await ask('现场加人', '名单里没有的人，在这里加。', [{label:'身份', options:GROUPS, value:group||GROUPS[0], show:gLabel},{label:'名字'},{label:'还有谁一起来？用逗号分开，没有就留空'}]);
   if(!v || !v[1].trim()) return;
   const name = v[1].trim();
+  S.opened.add(v[0]);
   try{ await rpc('staff_checkin', {p_pin:S.pin, p_cohort:v[0], p_name:name, p_people:[{name}, ...splitNames(v[2]).map(n=>({name:n}))], p_walkin:!S.findReg(v[0],name)}); poll(); }
   catch(e){ await ask('没成功', errText(e), []); }
-};
+}
+document.getElementById('sq').oninput = () => S.render();
+document.getElementById('sf').onchange = () => S.render();
+document.getElementById('addWalk').onclick = () => addPerson();
+document.getElementById('openAll').onclick = () => { GROUPS.forEach(g=>S.opened.add(g)); S.render(); };
+document.getElementById('closeAll').onclick = () => { S.opened.clear(); S.render(); };
 document.getElementById('reset').onclick = async () => {
   const v = await ask('清空所有签到和抽奖记录？', '大屏幕的星星和所有抽奖号码都会消失，不能复原。报名资料会保留。', []);
   if(v){ try{ await rpc('staff_reset', {p_pin:S.pin}); poll(); }catch(e){ await ask('没成功', errText(e), []); } }
@@ -537,84 +636,193 @@ document.getElementById('doImport').onclick = async () => {
 };
 
 /* =================== 大屏幕 =================== */
+const gShort = g => g===STAFF ? '启蒙家' : g===GUEST ? '亲友' : g;
 const Sky = {
-  cv:null, ctx:null, W:0, H:0, stars:[], bg:[], mode:'sky', known:new Set(), queue:[], running:false, t0:0,
+  cv:null, ctx:null, W:0, H:0, stars:[], bg:[], lanterns:[], neb:[], fx:[], shoot:null, nextShoot:0,
+  mode:'sky', known:new Set(), queue:[], running:false, cnt:0, spr:{},
   start(){
     if(this.running) return; this.running = true;
     this.cv = document.getElementById('sky'); this.ctx = this.cv.getContext('2d');
-    const rs = () => { const d=devicePixelRatio||1; this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.ctx.setTransform(d,0,0,d,0,0); this.layout(); };
+    this.spr = {gold:this.sprite('255,212,140'), fire:this.sprite('255,140,50'), warm:this.sprite('255,150,70'), white:this.sprite('255,250,236')};
+    const rs = () => { const d=Math.min(2,devicePixelRatio||1); this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.ctx.setTransform(d,0,0,d,0,0); };
     addEventListener('resize', rs); rs();
-    this.bg = Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.1+.2,p:Math.random()*6}));
+    this.bg = Array.from({length:300},()=>({x:Math.random(),y:Math.random()*.9,r:Math.random()*1.15+.2,p:Math.random()*6,s:Math.random()<.07}));
+    this.neb = [{x:.2,y:.32,r:.55,c:'130,40,95',p:0},{x:.8,y:.28,r:.5,c:'70,45,135',p:2},{x:.5,y:1,r:.75,c:'220,90,35',p:4},{x:.88,y:.78,r:.38,c:'170,55,40',p:1},{x:.1,y:.85,r:.35,c:'150,60,40',p:3}];
+    this.lanterns = Array.from({length:18},()=>this.newLantern(true));
+    this.nextShoot = performance.now()+3000;
     this.sync(true);
     const loop = t => { this.draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
-    setInterval(()=>this.nextToast(), 2600);
+    const tick = () => { this.nextToast(); setTimeout(tick, this.queue.length>3 ? 2400 : 3800); }; setTimeout(tick, 800);
   },
-  home(){ // 散开时的位置：避开标题和底部文字
-    return {x: .06 + Math.random()*.88, y: .2 + Math.random()*.62};
+  sprite(rgb){
+    const s=document.createElement('canvas'); s.width=s.height=128; const c=s.getContext('2d');
+    const g=c.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(.16,`rgba(${rgb},.6)`); g.addColorStop(.42,`rgba(${rgb},.15)`); g.addColorStop(1,`rgba(${rgb},0)`);
+    c.fillStyle=g; c.fillRect(0,0,128,128); return s;
   },
-  flame(i,n){ // 一团火的形状
-    const u = (i+.5)/n, y = Math.pow(Math.random(),.85);
-    const half = .16*Math.pow(Math.sin(Math.PI*Math.min(1,y*1.15+.05)),.9)*(1-y*.55);
-    const x = .5 + (Math.random()*2-1)*half*(.35+.65*Math.random()) + Math.sin(y*7+u*3)*.015*y;
-    return {x, y: .86 - y*.62};
+  newLantern(init){ const d=Math.random(); return {x:.03+Math.random()*.94, y:init?.15+Math.random()*1:1.06+Math.random()*.25, d, s:.011+d*.019, v:.00011+d*.00022, ph:Math.random()*6}; },
+  /* 每一期是天上的一个星座，排成一道弧 */
+  center(g){ const i=Math.max(0,GROUPS.indexOf(g)), u=(i+.5)/GROUPS.length; return {x:.07+.86*u, y:.44+.12*Math.sin(u*Math.PI*2.1+.5)}; },
+  home(g,k){
+    const c=this.center(g), a=k*2.39996+GROUPS.indexOf(g), r=.024*Math.sqrt(k), asp=this.H/this.W;
+    const x=c.x+Math.cos(a)*r*asp*1.2+(Math.random()-.5)*.01, y=c.y+Math.sin(a)*r+(Math.random()-.5)*.016;
+    return {x:Math.min(.97,Math.max(.03,x)), y:Math.min(.75,Math.max(.2,y))};
   },
-  layout(){ const n=this.stars.length; this.stars.forEach((s,i)=>{ const p = this.mode==='fire' ? this.flame(i,n) : s.home; s.tx=p.x; s.ty=p.y; }); },
+  flame(i,n){
+    const u=(i+.5)/Math.max(1,n), y=Math.pow(Math.random(),.85), wide=.15+.05*Math.min(1,n/150);
+    const half=wide*Math.pow(Math.sin(Math.PI*Math.min(1,y*1.15+.05)),.9)*(1-y*.55);
+    const x=.5+(Math.random()*2-1)*half*(.35+.65*Math.random())+Math.sin(y*7+u*3)*.015*y;
+    return {x, y:.76-y*.54};
+  },
+  layout(){ const n=this.stars.length; this.stars.forEach((s,i)=>{ const p=this.mode==='fire'?this.flame(i,n):s.home; s.tx=p.x; s.ty=p.y; }); },
   sync(first){
     if(!this.running) return;
-    const s = load(); let n=0;
-    for(const c of s.checkins) for(const p of c.people){
-      n++; const id = c.id+'|'+p.lotto;
+    const L=load(), now=performance.now(); let n=0;
+    for(const c of L.checkins) for(const p of c.people){
+      n++; const id=c.id+'|'+p.lotto;
       if(this.known.has(id)) continue; this.known.add(id);
-      const home = this.home();
-      const st = {id, name:p.name, word:p.word, cohort:c.cohort, home, x:home.x, y:first?home.y:1.05, tx:home.x, ty:home.y, born:performance.now(), tw:Math.random()*6};
+      const g=groupOf(c.cohort), k=this.stars.filter(s=>s.g===g).length, home=this.home(g,k);
+      let link=null, best=1e9;
+      for(const o of this.stars) if(o.g===g){ const dx=(o.home.x-home.x)*this.W/this.H, dy=o.home.y-home.y, d=dx*dx+dy*dy; if(d<best){best=d;link=o;} }
+      const st={id, name:p.name, word:p.word, cohort:c.cohort, g, home, link, x:home.x, y:home.y, tx:home.x, ty:home.y, born:now, tw:Math.random()*6, fly:!first, sx:.5+(Math.random()-.5)*.3, sy:1.04, trail:[]};
       if(this.mode==='fire'){ const f=this.flame(this.stars.length,this.stars.length+1); st.tx=f.x; st.ty=f.y; }
-      this.stars.push(st);
-      if(!first) this.queue.push(st);
+      if(st.fly){ st.x=st.sx; st.y=st.sy; }
+      this.stars.push(st); if(!first) this.queue.push(st);
     }
-    // 清空后重来
-    if(n < this.stars.length){ this.stars=[]; this.known=new Set(); this.queue=[]; return this.sync(true); }
-    document.getElementById('cnt').textContent = n;
+    if(n<this.stars.length){ this.stars=[]; this.known=new Set(); this.queue=[]; this.cnt=0; return this.sync(true); }
+    const el=document.getElementById('cnt');
+    if(n>this.cnt && !first){ el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
+    this.cnt=n; el.textContent=n;
+    document.getElementById('idle').classList.toggle('show', n===0);
+    if(this.mode==='fire') this.setTitle();
+  },
+  setTitle(){
+    const box=document.querySelector('#screen .title'), h=box.querySelector('h1'), p=box.querySelector('p');
+    const [a,b] = this.mode==='fire' ? ['今晚，我们聚成一团火', this.cnt+' 颗星，回家了'] : ['聚是一团火，散是满天星','启蒙运动 · 2027 丁未年 新春晚宴'];
+    if(h.textContent===a && p.textContent===b) return;
+    if(h.textContent===a){ p.textContent=b; return; }
+    box.classList.add('swap'); setTimeout(()=>{ h.textContent=a; p.textContent=b; box.classList.remove('swap'); }, 600);
   },
   nextToast(){
-    const st = this.queue.shift(); const el = document.getElementById('toast');
+    const st=this.queue.shift(), el=document.getElementById('toast');
     if(!st){ el.classList.remove('show'); return; }
-    el.querySelector('.n').textContent = st.name;
-    el.querySelector('.w').textContent = st.word ? '「'+st.word+'」' : '';
-    el.querySelector('.c').textContent = st.cohort.replace(' (朋友/家人)','') + ' · 回家了';
-    el.classList.add('show'); st.hl = performance.now();
+    const set=()=>{ el.querySelector('.n').textContent=st.name; el.querySelector('.w').textContent=st.word?'「'+st.word+'」':'';
+      el.querySelector('.c').textContent=gLabel(st.g); el.classList.add('show'); st.hl=performance.now(); };
+    if(el.classList.contains('show')){ el.classList.remove('show'); setTimeout(set,480); } else set();
   },
+  burst(x,y,n){ for(let i=0;i<(n||18);i++){ const a=Math.random()*7, v=.001+Math.random()*.0035; this.fx.push({x,y,vx:Math.cos(a)*v*this.H/this.W,vy:Math.sin(a)*v,g:.00003,life:1,dec:.016+Math.random()*.02,sz:.8+Math.random()*1.4,spr:'gold'}); } },
   draw(t){
-    const c=this.ctx, W=this.W, H=this.H; c.clearRect(0,0,W,H);
-    for(const b of this.bg){ const a=.25+.25*Math.sin(t/900+b.p); c.fillStyle=`rgba(255,240,210,${a})`; c.beginPath(); c.arc(b.x*W,b.y*H,b.r,0,7); c.fill(); }
-    const fire = this.mode==='fire';
-    if(fire && this.stars.length){ // 火光
-      const g=c.createRadialGradient(W*.5,H*.7,10,W*.5,H*.62,H*.42); g.addColorStop(0,'rgba(255,140,40,.28)'); g.addColorStop(1,'rgba(255,60,20,0)');
+    const c=this.ctx, W=this.W, H=this.H, fire=this.mode==='fire';
+    c.globalCompositeOperation='source-over'; c.globalAlpha=1; c.clearRect(0,0,W,H);
+    /* 星云 */
+    c.globalCompositeOperation='lighter';
+    for(const b of this.neb){
+      const x=(b.x+Math.sin(t/23000+b.p)*.05)*W, y=(b.y+Math.cos(t/29000+b.p)*.035)*H, r=b.r*Math.max(W,H);
+      const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(${b.c},${fire?.2:.13})`); g.addColorStop(1,`rgba(${b.c},0)`);
       c.fillStyle=g; c.fillRect(0,0,W,H);
     }
-    c.font = `${Math.max(11,H*.015)}px "PingFang SC",sans-serif`; c.textAlign='center';
+    /* 背景小星星 */
+    c.fillStyle='#fff3dc';
+    for(const b of this.bg){
+      const a=.18+.4*(.5+.5*Math.sin(t/(700+b.p*90)+b.p*5)), X=b.x*W, Y=b.y*H;
+      c.globalAlpha=a; c.beginPath(); c.arc(X,Y,b.r,0,7); c.fill();
+      if(b.s){ c.globalAlpha=a*.7; c.drawImage(this.spr.white,X-b.r*7,Y-b.r*7,b.r*14,b.r*14); }
+    }
+    /* 流星 */
+    if(t>this.nextShoot && !this.shoot){ this.shoot={x:.15+Math.random()*.7,y:.05+Math.random()*.22,vx:(Math.random()<.5?-1:1)*.0075,vy:.0034,life:1}; this.nextShoot=t+7000+Math.random()*9000; }
+    if(this.shoot){ const s=this.shoot; s.x+=s.vx; s.y+=s.vy; s.life-=.018;
+      const X=s.x*W, Y=s.y*H, X2=X-s.vx*W*16, Y2=Y-s.vy*H*16, g=c.createLinearGradient(X,Y,X2,Y2);
+      g.addColorStop(0,`rgba(255,246,225,${Math.max(0,s.life)})`); g.addColorStop(1,'rgba(255,246,225,0)');
+      c.globalAlpha=1; c.strokeStyle=g; c.lineWidth=1.6; c.beginPath(); c.moveTo(X,Y); c.lineTo(X2,Y2); c.stroke();
+      if(s.life<=0) this.shoot=null; }
+    /* 孔明灯：慢慢往上飘 */
+    for(const l of this.lanterns){
+      l.y-=l.v*(fire?1.7:1); if(l.y<-.08) Object.assign(l,this.newLantern(false));
+      const s=l.s*H, X=(l.x+Math.sin(t/2400+l.ph)*.012)*W, Y=l.y*H, a=.3+.55*l.d, fl=.85+.15*Math.sin(t/140+l.ph*3);
+      c.globalCompositeOperation='lighter'; c.globalAlpha=a*.6*fl; c.drawImage(this.spr.warm,X-s*2.8,Y-s*2.8,s*5.6,s*5.6);
+      c.globalCompositeOperation='source-over'; c.globalAlpha=a;
+      const g=c.createLinearGradient(0,Y-s*.55,0,Y+s*.5); g.addColorStop(0,'#ffe3a0'); g.addColorStop(.55,'#f2913f'); g.addColorStop(1,'#b3361c');
+      c.fillStyle=g; c.beginPath();
+      const w=s*.38, top=Y-s*.55, bot=Y+s*.5;
+      c.moveTo(X-w*.8,top); c.lineTo(X+w*.8,top); c.quadraticCurveTo(X+w*1.15,Y,X+w*.7,bot); c.lineTo(X-w*.7,bot); c.quadraticCurveTo(X-w*1.15,Y,X-w*.8,top); c.fill();
+      c.globalAlpha=a*fl; c.fillStyle='rgba(255,250,220,.95)'; c.beginPath(); c.ellipse(X,bot-s*.06,s*.13,s*.07,0,0,7); c.fill();
+    }
+    /* 火光 */
+    if(fire && this.stars.length){
+      c.globalCompositeOperation='lighter'; c.globalAlpha=1;
+      const fl=.82+.18*Math.sin(t/120)*Math.sin(t/330), g=c.createRadialGradient(W*.5,H*.66,10,W*.5,H*.54,H*.55);
+      g.addColorStop(0,`rgba(255,150,50,${.38*fl})`); g.addColorStop(.45,`rgba(225,75,30,${.14*fl})`); g.addColorStop(1,'rgba(200,40,20,0)');
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+      for(let i=0;i<3;i++){ const s=this.stars[Math.floor(Math.random()*this.stars.length)];
+        this.fx.push({x:s.x,y:s.y,vx:(Math.random()-.5)*.0007,vy:-(.0015+Math.random()*.003),g:0,life:1,dec:.008+Math.random()*.012,sz:.6+Math.random(),spr:'fire'}); }
+    }
+    /* 星座连线和期数 */
+    if(!fire){
+      c.globalCompositeOperation='lighter'; c.lineWidth=1;
+      for(const s of this.stars){ if(!s.link || s.fly) continue;
+        const a=.14+.08*Math.sin(t/1800+s.tw); c.globalAlpha=1; c.strokeStyle=`rgba(240,200,130,${a})`;
+        c.beginPath(); c.moveTo(s.x*W,s.y*H); c.lineTo(s.link.x*W,s.link.y*H); c.stroke(); }
+      const count={}; this.stars.forEach(s=>count[s.g]=(count[s.g]||0)+1);
+      c.globalCompositeOperation='source-over'; c.textAlign='center'; c.font=`${Math.max(11,H*.0155)}px "Noto Serif SC","Songti SC",serif`;
+      for(const g of GROUPS){ const n=count[g]; if(!n) continue; const ce=this.center(g), y=Math.min(.86,ce.y+.024*Math.sqrt(n)+.05);
+        c.globalAlpha=.5; c.fillStyle='#e7c98e'; c.fillText(`${gShort(g)} · ${n}`, ce.x*W, y*H); }
+    }
+    /* 每一颗星 */
+    const names = !fire && this.stars.length<=90;
+    c.textAlign='center'; const nameFont=`${Math.max(11,H*.0135)}px "PingFang SC","Noto Sans SC",sans-serif`;
     for(const s of this.stars){
-      const k = fire ? .035 : .04;
-      s.x += (s.tx-s.x)*k; s.y += (s.ty-s.y)*k;
+      if(s.fly){
+        const p=Math.min(1,(t-s.born)/1800), e=1-Math.pow(1-p,3);
+        s.x=s.sx+(s.tx-s.sx)*e+Math.sin(p*Math.PI)*.07*(s.tx<.5?-1:1); s.y=s.sy+(s.ty-s.sy)*e;
+        s.trail.push([s.x,s.y]); if(s.trail.length>22) s.trail.shift();
+        if(p>=1){ s.fly=false; s.landed=t; this.burst(s.x,s.y,22); }
+      }else{ const k=fire?.035:.05; s.x+=(s.tx-s.x)*k; s.y+=(s.ty-s.y)*k; if(s.trail.length) s.trail.shift(); }
+      c.globalCompositeOperation='lighter';
+      s.trail.forEach((q,i)=>{ const a=i/s.trail.length, r=H*.012*a; c.globalAlpha=a*.55; c.drawImage(this.spr.gold,q[0]*W-r,q[1]*H-r,r*2,r*2); });
       let fx=0, fy=0; if(fire){ fx=Math.sin(t/260+s.tw)*.004; fy=Math.sin(t/180+s.tw*2)*.006; }
       const X=(s.x+fx)*W, Y=(s.y+fy)*H;
-      const age=(t-s.born)/1000, hl = s.hl ? Math.max(0,1-(t-s.hl)/2600) : 0;
-      const tw=.7+.3*Math.sin(t/500+s.tw);
-      const r = (fire?2.2:2.6)*tw + Math.max(0,1.5-age)*6 + hl*6;
-      const col = fire ? `255,${150+Math.floor(80*(1-s.ty))},${60}` : '255,226,150';
-      const g=c.createRadialGradient(X,Y,0,X,Y,r*5); g.addColorStop(0,`rgba(${col},.95)`); g.addColorStop(.25,`rgba(${col},.45)`); g.addColorStop(1,`rgba(${col},0)`);
-      c.fillStyle=g; c.beginPath(); c.arc(X,Y,r*5,0,7); c.fill();
-      c.fillStyle='#fffaf0'; c.beginPath(); c.arc(X,Y,r*.55,0,7); c.fill();
-      if(!fire && (hl>0 || this.stars.length<=60)){ c.fillStyle=`rgba(246,231,200,${hl>0?.95:.55})`; c.fillText(s.name, X, Y+r*5+H*.012); }
+      const hl=s.hl?Math.max(0,1-(t-s.hl)/3400):0, land=s.landed?Math.max(0,1-(t-s.landed)/1400):0, tw=.75+.25*Math.sin(t/520+s.tw);
+      const r=H*.0044*(fire?.9:1)*tw*(1+hl*1.5+land*1.3);
+      c.globalAlpha=1; c.drawImage(fire?this.spr.fire:this.spr.gold, X-r*7, Y-r*7, r*14, r*14);
+      c.globalAlpha=.95; c.drawImage(this.spr.white, X-r*1.7, Y-r*1.7, r*3.4, r*3.4);
+      const spark=Math.max(hl,land);
+      if(spark>0 || (!fire && s.tw>5.5)){
+        const Lr=r*(3+9*spark); c.globalAlpha=.35+.5*spark; c.strokeStyle='#fff2d0'; c.lineWidth=1;
+        c.beginPath(); c.moveTo(X-Lr,Y); c.lineTo(X+Lr,Y); c.moveTo(X,Y-Lr); c.lineTo(X,Y+Lr); c.stroke();
+      }
+      if(!s.fly && !fire && (hl>0 || names)){
+        c.globalCompositeOperation='source-over'; c.globalAlpha=hl>0?.95:.5; c.fillStyle='#f6e7c8'; c.font=nameFont;
+        c.fillText(s.name, X, Y+r*3+H*.017);
+      }
     }
+    /* 火花、余烬 */
+    c.globalCompositeOperation='lighter';
+    if(this.fx.length>700) this.fx.splice(0,this.fx.length-700);
+    this.fx = this.fx.filter(p=>{ p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.life-=p.dec; if(p.life<=0) return false;
+      const r=H*.006*p.sz; c.globalAlpha=p.life; c.drawImage(this.spr[p.spr], p.x*W-r, p.y*H-r, r*2, r*2); return true; });
+    /* 四周压暗一点，让画面集中 */
+    c.globalCompositeOperation='source-over'; c.globalAlpha=1;
+    const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.42)');
+    c.fillStyle=v; c.fillRect(0,0,W,H);
   },
-  gather(){ this.mode='fire'; this.layout(); },
-  scatter(){ this.mode='sky'; this.layout(); },
+  gather(){ this.mode='fire'; this.layout(); this.setTitle(); },
+  scatter(){ this.mode='sky'; this.layout(); this.setTitle(); },
 };
 document.getElementById('bGather').onclick = () => Sky.gather();
 document.getElementById('bScatter').onclick = () => Sky.scatter();
 document.getElementById('bFull').onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
 
-/* 抽奖：只抽已签到的人，中过的不再中 */
+/* 抽奖彩带 */
+function confetti(){
+  const cv=document.getElementById('confetti'), c=cv.getContext('2d'), d=Math.min(2,devicePixelRatio||1), W=innerWidth, H=innerHeight;
+  cv.width=W*d; cv.height=H*d; c.setTransform(d,0,0,d,0,0);
+  const cols=['#f5d68e','#ecc067','#fff6dc','#c8321f','#ff8a5c','#e04a2a'];
+  const ps=Array.from({length:200},()=>({x:W/2+(Math.random()-.5)*W*.25,y:H*.45,vx:(Math.random()-.5)*16,vy:-Math.random()*15-5,r:Math.random()*6,vr:(Math.random()-.5)*.3,s:4+Math.random()*6,col:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0; const step=()=>{ c.clearRect(0,0,W,H);
+    for(const p of ps){ p.vy+=.3; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; c.save(); c.translate(p.x,p.y); c.rotate(p.r); c.fillStyle=p.col; c.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); c.restore(); }
+    if(++f<260) requestAnimationFrame(step); else c.clearRect(0,0,W,H); };
+  step();
+}
 
 /* 抽奖：由资料库抽，只抽已签到、还没中过的号码 */
 let rolling=false;
@@ -629,10 +837,10 @@ async function draw(){
   rolling=true; who.textContent=''; who2.textContent='';
   let win=null, err=null; rpc('staff_draw',{p_pin:pin}).then(w=>{win=w; ss.setItem('qm_pin',pin);}, e=>{err=e;});
   let k=0;
-  const iv=setInterval(()=>{ num.textContent=String(pool[Math.floor(Math.random()*pool.length)].lotto).padStart(3,'0');
+  const iv=setInterval(()=>{ num.textContent=pad(pool[Math.floor(Math.random()*pool.length)].lotto);
     if(++k>34 && (win||err)){ clearInterval(iv); rolling=false;
       if(err){ num.textContent='—'; who.textContent=errText(err); return; }
-      num.textContent=String(win.lotto).padStart(3,'0'); who.textContent=win.name; who2.textContent=short(win.cohort); poll(); } }, 70);
+      num.textContent=pad(win.lotto); who.textContent=win.name; who2.textContent=gLabel(groupOf(win.cohort)); confetti(); poll(); } }, 70);
 }
 document.getElementById('bDraw').onclick = draw;
 document.getElementById('lclose').onclick = () => document.getElementById('lotto').classList.add('hidden');
@@ -642,6 +850,7 @@ addEventListener('keydown', e => {
   if(k==='f') Sky.gather(); else if(k==='s') Sky.scatter(); else if(k==='l') draw();
   else if(k==='escape') document.getElementById('lotto').classList.add('hidden');
 });
+
 
 route();
 }

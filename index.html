@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>点亮满天星 · 启蒙运动 2027 新春晚宴</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--paper:#f6efe3;--paper2:#efe4d1;--red:#9e2a1c;--red2:#7f1d12;--ink:#3b2a22;--muted:#8a7766;--gold:#e9b949;--line:#e2d3bb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Noto Sans SC","Hiragino Sans GB",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+button{font:inherit;cursor:pointer}
+.hidden{display:none!important}
+
+/* ---------- 模式选择（仅示范用） ---------- */
+#modes{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;background:rgba(0,0,0,.55);padding:4px;border-radius:999px}
+#modes a{color:#fff;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:999px}
+#modes a.on{background:var(--red)}
+
+/* ---------- 手机签到页 ---------- */
+#phone{max-width:440px;margin:0 auto;min-height:100vh;padding:28px 20px 40px;background:radial-gradient(circle at 50% -10%,#fff8ec 0,var(--paper) 55%)}
+.brand{text-align:center;margin-bottom:22px}
+.brand h1{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:30px;color:var(--red);letter-spacing:2px;line-height:1.3}
+.brand p{color:var(--muted);font-size:13px;margin-top:6px}
+.step{animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.q{font-size:18px;font-weight:600;margin:4px 0 14px}
+.hint{font-size:13px;color:var(--muted);margin:-8px 0 14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grid.two{grid-template-columns:1fr 1fr}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 4px;font-size:16px;color:var(--ink);transition:.15s}
+.chip:active,.chip.sel{background:var(--red);border-color:var(--red);color:#fff}
+.wide{grid-column:span 2}
+input[type=text],input[type=tel]{width:100%;font:inherit;font-size:17px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+input:focus{border-color:var(--red)}
+.list{margin-top:10px;max-height:52vh;overflow:auto;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
+.list button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #f1e8da;padding:14px 16px;font-size:16px;color:var(--ink)}
+.list button:last-child{border-bottom:0}
+.list button:active{background:#fbefe9}
+.list .tag{float:right;font-size:12px;color:var(--muted)}
+.primary{display:block;width:100%;margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:14px;padding:15px;font-size:17px;font-weight:600;box-shadow:0 6px 16px rgba(158,42,28,.25)}
+.primary:disabled{opacity:.4;box-shadow:none}
+.ghost{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline}
+.back{background:none;border:0;color:var(--muted);font-size:14px;margin-bottom:10px}
+.err{color:var(--red);font-size:14px;margin-top:10px;min-height:20px}
+.ticks label{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;margin-bottom:8px;font-size:16px}
+.ticks input{width:20px;height:20px;accent-color:var(--red)}
+.addrow{display:flex;gap:8px;margin-top:6px}
+.addrow input{flex:1}
+.addrow button{border:1.5px solid var(--red);background:#fff;color:var(--red);border-radius:12px;padding:0 16px;font-size:15px}
+.done{text-align:center;padding-top:10px}
+.done .big{font-family:"Songti SC","STSong","Noto Serif SC",serif;font-size:34px;color:var(--red);margin:10px 0 6px}
+.done .star{font-size:56px;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.12);filter:drop-shadow(0 0 12px var(--gold))}}
+.tickets{margin:22px 0 8px;background:#fff;border-radius:16px;border:1.5px dashed var(--red);padding:6px 16px}
+.tickets div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.tickets div:last-child{border:0}
+.tickets b{font-family:ui-monospace,Menlo,monospace;color:var(--red);font-size:20px}
+.note{background:#fff4dc;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.6;margin-top:14px;text-align:left}
+
+/* ---------- 工作人员页 ---------- */
+#staff{max-width:980px;margin:0 auto;padding:24px 20px 60px}
+#staff h2{font-size:22px;color:var(--red);margin-bottom:4px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.stat{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:28px;color:var(--red)}
+.stat span{font-size:13px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.toolbar input{flex:1;min-width:200px}
+.toolbar select,.toolbar button{font:inherit;font-size:14px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.toolbar .act{background:var(--red);color:#fff;border-color:var(--red)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #f1e8da;vertical-align:middle}
+th{background:var(--paper2);font-weight:600;font-size:13px}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#eee;color:#555;white-space:nowrap}
+.pill.reg{background:#e5efe0;color:#3c6b2f}.pill.in{background:var(--red);color:#fff}.pill.walk{background:#fff0c8;color:#8a5a00}
+td button{font-size:13px;padding:6px 10px;border-radius:8px;border:1.5px solid var(--red);background:#fff;color:var(--red)}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.panel textarea{width:100%;height:120px;font:12px ui-monospace,Menlo,monospace;border:1.5px solid var(--line);border-radius:10px;padding:8px}
+.small{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* ---------- 大屏幕 ---------- */
+#screen{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 110%,#3a0f0a 0,#16070a 45%,#07040c 100%);overflow:hidden;color:#f6e7c8}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.title{position:absolute;top:4vh;left:0;right:0;text-align:center;font-family:"Songti SC","STSong","Noto Serif SC",serif;pointer-events:none}
+.title h1{font-size:5.2vh;letter-spacing:.4vh;color:#f3d08a;text-shadow:0 0 2vh rgba(233,185,73,.35)}
+.title p{font-size:2vh;color:#cfb68a;margin-top:1vh;letter-spacing:.3vh}
+.count{position:absolute;right:3vw;top:4vh;text-align:right;font-family:"Songti SC","STSong",serif}
+.count b{font-size:7vh;color:var(--gold);display:block;line-height:1}
+.count span{font-size:1.9vh;color:#cfb68a}
+.toast{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);text-align:center;font-family:"Songti SC","STSong",serif;opacity:0;transition:opacity .5s}
+.toast.show{opacity:1}
+.toast .n{font-size:4.6vh;color:#fff3d6}
+.toast .w{font-size:2.4vh;color:var(--gold);margin-top:.6vh}
+.toast .c{font-size:1.8vh;color:#bfa67c;margin-top:.4vh}
+.ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:.15;transition:opacity .3s}
+.ctrl:hover{opacity:1}
+.ctrl button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#f6e7c8;border-radius:999px;padding:8px 14px;font-size:13px}
+#lotto{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(7,4,12,.78);font-family:"Songti SC","STSong",serif}
+#lotto .lab{font-size:2.6vh;color:#cfb68a;letter-spacing:.5vh}
+#lotto .num{font-family:ui-monospace,Menlo,monospace;font-size:16vh;color:var(--gold);text-shadow:0 0 4vh rgba(233,185,73,.5);line-height:1.1;margin-top:2vh}
+#lotto .who{font-size:5vh;color:#fff3d6;margin-top:1vh;min-height:6vh}
+#lotto .who2{font-size:2.2vh;color:#cfb68a;min-height:3vh}
+#lotto .close{margin-top:5vh;background:none;border:1px solid rgba(255,255,255,.3);color:#cfb68a;border-radius:999px;padding:8px 18px}
+#dlg{position:fixed;inset:0;z-index:80;background:rgba(30,15,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#dlg .box{background:#fff;border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#dlg .box b{display:block;font-size:17px;margin-bottom:6px}
+#dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#dlg .row button{font-size:15px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+#dlg .row .ok{background:var(--red);border-color:var(--red);color:#fff}
+</style>
+<style>
+#modes{position:fixed;bottom:10px;left:50%;transform:translateX(-50%)}
+#dlg{position:fixed;inset:0;z-index:80;background:rgba(30,15,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+#dlg .box{background:#fff;border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+#dlg .box b{display:block;font-size:17px;margin-bottom:6px}
+#dlg label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px}
+#dlg select{width:100%;font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+#dlg .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}
+#dlg .row button{font-size:15px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+#dlg .row .ok{background:var(--red);border-color:var(--red);color:#fff}
+.busy{opacity:.5;pointer-events:none}
+.offline{position:fixed;top:0;left:0;right:0;background:#8a5a00;color:#fff;text-align:center;font-size:13px;padding:6px;z-index:90}
+</style>
+</head>
+<body>
+
+<div id="offline" class="offline hidden">网络不稳，正在重新连接…</div>
+
+<nav id="modes" class="hidden">
+  <a href="#staff" data-m="staff">工作人员</a>
+  <a href="#screen" data-m="screen">大屏幕</a>
+</nav>
+
+<!-- ================= 手机签到页 ================= -->
+<main id="phone" class="hidden">
+  <div class="brand">
+    <h1>点亮满天星</h1>
+    <p>启蒙运动 2027 新春晚宴 · 欢迎回家</p>
+  </div>
+  <div id="pbody"></div>
+</main>
+
+<!-- ================= 工作人员页 ================= -->
+<main id="staff" class="hidden">
+  <h2>门口签到 · 工作人员</h2>
+  <p class="small">来宾扫码就会自己签到。这里用来帮不会扫码的长辈、处理现场报名和收钱。</p>
+  <div id="pinbox" class="panel">
+    <b>输入工作人员 PIN</b>
+    <div class="toolbar" style="margin-top:8px"><input type="tel" id="pin" inputmode="numeric" placeholder="PIN"><button class="act" id="pinGo">进入</button></div>
+    <div class="err" id="pinErr"></div>
+  </div>
+  <div id="staffMain" class="hidden">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar">
+      <input type="text" id="sq" placeholder="搜索名字…">
+      <select id="sf">
+        <option value="all">全部</option>
+        <option value="reg">已报名，还没到</option>
+        <option value="in">已签到</option>
+        <option value="walk">要收钱</option>
+        <option value="none">没报名</option>
+      </select>
+      <button class="act" id="addWalk">＋ 现场加人</button>
+    </div>
+    <table><thead><tr><th>期数</th><th>名字</th><th>状态</th><th>人数</th><th>抽奖号码</th><th></th></tr></thead><tbody id="tb"></tbody></table>
+
+    <div class="panel">
+      <b>导入报名资料</b>
+      <p class="small">报名截止后，在 Lark 的 Results 导出 CSV，打开文件全选复制，贴在下面再按导入。会换掉旧的报名资料，签到记录不受影响。电话号码只会存成加密后的值。</p>
+      <textarea id="csv" placeholder="把 CSV 内容贴在这里"></textarea>
+      <div class="toolbar" style="margin-top:8px"><button class="act" id="doImport">导入</button><span class="small" id="importMsg"></span></div>
+    </div>
+    <div class="panel">
+      <b>测试工具</b>
+      <p class="small">晚宴前测试用。正式开始前按「清空签到」。</p>
+      <div class="toolbar"><button id="sim">模拟 10 人签到</button><button id="reset">清空签到</button></div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= 大屏幕 ================= -->
+<main id="screen" class="hidden">
+  <canvas id="sky"></canvas>
+  <div class="title"><h1>聚是一团火，散是满天星</h1><p>启蒙运动 · 2027 新春晚宴</p></div>
+  <div class="count"><b id="cnt">0</b><span>颗星回家了</span></div>
+  <div class="toast" id="toast"><div class="n"></div><div class="w"></div><div class="c"></div></div>
+  <div class="ctrl">
+    <button id="bGather">🔥 聚成一团火（F）</button>
+    <button id="bScatter">✨ 散成满天星（S）</button>
+    <button id="bDraw">🎁 抽奖（L）</button>
+    <button id="bFull">全屏</button>
+  </div>
+  <div id="lotto" class="hidden">
+    <div class="lab">新春抽奖</div>
+    <div class="num" id="lnum">000</div>
+    <div class="who" id="lwho"></div>
+    <div class="who2" id="lwho2"></div>
+    <button class="close" id="lclose">关闭（Esc）</button>
+  </div>
+</main>
+
+<div id="dlg" class="hidden"><div class="box"><b id="dt"></b><div class="small" id="dd"></div><div id="df"></div><div class="row"><button id="dc">取消</button><button class="ok" id="dk">确定</button></div></div></div>
+
+<script src="config.js"></script>
+<script>
+{
+/* =================== 设定与工具 =================== */
+const CFG = window.QM_CONFIG || {};
+const COHORTS = ['第1期','第2期','第3期','第4期','第5期','第6期','第7期','第8期'];
+const STAFF = '启蒙家工作人员', GUEST = '其他 (朋友/家人)';
+const digits = s => String(s||'').replace(/\D/g,'').replace(/^60/,'0');
+const norm = s => String(s||'').toLowerCase().replace(/\s+/g,' ').trim();
+const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const short = c => String(c).replace(' (朋友/家人)','');
+const ss = (() => { try{ sessionStorage.setItem('_t','1'); return sessionStorage; }catch(e){ const m={}; return {getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v);}}; } })();
+
+const HDR = {'apikey':CFG.key, 'Authorization':'Bearer '+CFG.key, 'Content-Type':'application/json'};
+async function rpc(fn, args){
+  const r = await fetch(CFG.url+'/rest/v1/rpc/'+fn, {method:'POST', headers:HDR, body:JSON.stringify(args||{})});
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){}
+  if(!r.ok){ const msg = (j && (j.message||j.hint)) || ('HTTP '+r.status); throw new Error(msg); }
+  return j;
+}
+async function selectAll(table, q){
+  const r = await fetch(CFG.url+'/rest/v1/'+table+'?'+(q||'select=*'), {headers:HDR});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  return r.json();
+}
+
+/* =================== 共用状态（每 3 秒同步一次） =================== */
+let LIVE = {checkins:[], drawn:[]};
+function load(){ return LIVE; }
+let polling = false;
+async function poll(){
+  try{
+    const [c, d] = await Promise.all([selectAll('checkins','select=*&order=id'), selectAll('draws','select=lotto')]);
+    LIVE = {checkins:c, drawn:d.map(x=>x.lotto)};
+    document.getElementById('offline').classList.add('hidden');
+    onChange();
+  }catch(e){ document.getElementById('offline').classList.remove('hidden'); }
+}
+function startPoll(){ if(polling) return; polling = true; poll(); setInterval(poll, 3000); }
+function onChange(){
+  if(!document.getElementById('staff').classList.contains('hidden') && S.ready) S.render();
+  Sky.sync();
+}
+
+/* 页面里的小窗口 */
+function ask(title, desc, fields){
+  return new Promise(res => {
+    const d=document.getElementById('dlg');
+    document.getElementById('dt').textContent=title; document.getElementById('dd').textContent=desc||'';
+    document.getElementById('df').innerHTML=fields.map((f,i)=>f.options
+      ? `<label>${esc(f.label)}</label><select id="f${i}">${f.options.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`
+      : `<label>${esc(f.label)}</label><input type="text" id="f${i}" value="${esc(f.value||'')}" placeholder="${esc(f.ph||'')}">`).join('');
+    d.classList.remove('hidden');
+    const done=v=>{d.classList.add('hidden');res(v);};
+    document.getElementById('dc').onclick=()=>done(null);
+    document.getElementById('dk').onclick=()=>done(fields.map((f,i)=>document.getElementById('f'+i).value));
+  });
+}
+const splitNames = t => String(t||'').split(/[,，、]/).map(x=>x.trim()).filter(Boolean);
+const errText = e => ({not_found:'找不到这个号码的报名，请检查号码。', registered:'这个名字已经报名了，请回上一步用报名时的 WhatsApp 号码签到。', bad_pin:'PIN 不对。', bad_input:'资料不完整。'}[String(e.message).trim()] || '网络有问题，请再按一次。如果一直不行，请找门口工作人员。');
+
+/* =================== 页面切换 =================== */
+function route(){
+  const m = ({'#staff':'staff','#screen':'screen'})[location.hash] || 'phone';
+  for(const id of ['phone','staff','screen']) document.getElementById(id).classList.toggle('hidden', id!==m);
+  document.getElementById('modes').classList.toggle('hidden', m==='phone');
+  document.querySelectorAll('#modes a').forEach(a => a.classList.toggle('on', a.dataset.m===m));
+  document.body.style.background = m==='screen' ? '#07040c' : '';
+  if(m==='phone') P.start();
+  if(m==='staff'){ S.open(); startPoll(); }
+  if(m==='screen'){ Sky.start(); startPoll(); }
+}
+addEventListener('hashchange', route);
+
+/* =================== 手机签到页 =================== */
+const P = {
+  st:{},
+  el(){ return document.getElementById('pbody'); },
+  start(){ this.st={}; if(!CFG.url){ this.show('<div class="note">签到系统还没设定好，请找门口工作人员。</div>'); return; } this.stepCohort(); },
+  show(html){ this.el().innerHTML = '<div class="step">'+html+'</div>'; window.scrollTo(0,0); },
+  busy(on){ const b=document.getElementById('go'); if(b){ b.disabled=on; b.textContent = on ? '请稍等…' : b.dataset.t; } },
+
+  stepCohort(){
+    this.show(`<div class="q">你是第几期？</div>
+      <div class="grid">${COHORTS.map(c=>`<button class="chip" data-c="${c}">${c.replace('第','').replace('期','')}期</button>`).join('')}</div>
+      <div class="grid two" style="margin-top:10px">
+        <button class="chip" data-c="${STAFF}">启蒙家工作人员</button>
+        <button class="chip" data-c="${GUEST}">朋友 / 家人</button>
+      </div>`);
+    this.el().querySelectorAll('[data-c]').forEach(b => b.onclick = () => { this.st.cohort = b.dataset.c; this.stepPhone(); });
+  },
+
+  stepPhone(){
+    this.show(`<button class="back" id="bk">‹ 换期数</button>
+      <div class="q">报名时填的 WhatsApp 号码</div>
+      <div class="hint">只写数字，例如 0123456789</div>
+      <input type="tel" id="ph" inputmode="numeric" autocomplete="tel" placeholder="0123456789"><div class="err" id="er"></div>
+      <button class="primary" id="go" data-t="找我的报名">找我的报名</button>
+      <button class="ghost" id="nr">我没有报名</button>`);
+    document.getElementById('bk').onclick = () => this.stepCohort();
+    document.getElementById('nr').onclick = () => this.stepTypeName();
+    const go = async () => {
+      const ph = document.getElementById('ph').value, er = document.getElementById('er');
+      if(digits(ph).length < 9) return er.textContent = '号码好像不完整，再检查一下。';
+      this.busy(true);
+      try{
+        const r = await rpc('find_reg', {p_cohort:this.st.cohort, p_phone:ph});
+        if(!r){ this.busy(false); return er.textContent = '找不到这个号码的报名。可以再检查号码，或按下面「我没有报名」。'; }
+        this.st.phone = ph; this.st.reg = r; this.stepParty();
+      }catch(e){ this.busy(false); er.textContent = errText(e); }
+    };
+    document.getElementById('go').onclick = go;
+    document.getElementById('ph').onkeydown = e => { if(e.key==='Enter') go(); };
+  },
+
+  stepParty(){
+    const r = this.st.reg;
+    const done = new Set(((r.checkin && r.checkin.people) || []).map(p=>norm(p.name)));
+    const people = [r.name, ...(r.guests||[])];
+    const left = people.filter(p=>!done.has(norm(p)));
+    if(r.checkin && !left.length) return this.stepDone(r.checkin, true);
+    this.show(`<div class="q">欢迎回家，${esc(r.name)}！</div>
+      <div class="hint">${r.checkin?'你们之前已经有人签到了。勾选现在到场的人。':'勾选今天到场的人。每人会点亮一颗星，拿一个抽奖号码。'}</div>
+      <div class="ticks" id="tk">${people.map((p,i)=>done.has(norm(p))
+        ? `<label style="opacity:.55"><input type="checkbox" checked disabled>${esc(p)}（已签到）</label>`
+        : `<label><input type="checkbox" checked data-p="${esc(p)}">${esc(p)}${i===0?'（你）':''}</label>`).join('')}</div>
+      <div class="addrow"><input type="text" id="ex" maxlength="40" placeholder="多来了一位？写名字"><button id="ad">加</button></div>
+      <div class="err" id="er"></div>
+      <button class="primary" id="go" data-t="点亮我们的星 ✨">点亮我们的星 ✨</button>`);
+    document.getElementById('ad').onclick = () => {
+      const v = document.getElementById('ex').value.trim(); if(!v) return;
+      document.getElementById('tk').insertAdjacentHTML('beforeend', `<label><input type="checkbox" checked data-p="${esc(v)}" data-x="1">${esc(v)}<span class="small">（新加，现场付款）</span></label>`);
+      document.getElementById('ex').value='';
+    };
+    document.getElementById('go').onclick = async () => {
+      const picked = [...document.querySelectorAll('#tk input[data-p]:checked')];
+      if(!picked.length) return document.getElementById('er').textContent = '至少勾一位。';
+      const party = picked.map(x => ({name:x.dataset.p, word: x.dataset.p===r.name ? (r.word||'') : '', extra: !!x.dataset.x}));
+      this.busy(true);
+      try{ const c = await rpc('guest_checkin', {p_cohort:this.st.cohort, p_phone:this.st.phone, p_people:party}); this.stepDone(c, false); }
+      catch(e){ this.busy(false); document.getElementById('er').textContent = errText(e); }
+    };
+  },
+
+  stepTypeName(){
+    this.show(`<button class="back" id="bk">‹ 回去</button>
+      <div class="q">写下你的名字</div><div class="hint">没报名也没关系，写平常大家叫你的名字就好。</div>
+      <input type="text" id="tn" maxlength="40" placeholder="你的名字">
+      <div class="q" style="font-size:16px;margin-top:18px">今天还有谁跟你一起来？</div>
+      <div class="ticks" id="tk"></div>
+      <div class="addrow"><input type="text" id="ex" maxlength="40" placeholder="写名字，一次一位"><button id="ad">加</button></div>
+      <div class="q" style="font-size:16px;margin-top:18px">用一个词形容现在的你 <span class="small">（选填）</span></div>
+      <input type="text" id="wd" maxlength="12" placeholder="例如：忙碌、重新出发">
+      <div class="err" id="er"></div>
+      <button class="primary" id="go" data-t="点亮我的星 ✨">点亮我的星 ✨</button>`);
+    const extra=[];
+    document.getElementById('bk').onclick = () => this.stepPhone();
+    document.getElementById('ad').onclick = () => {
+      const v = document.getElementById('ex').value.trim(); if(!v) return;
+      extra.push(v); document.getElementById('tk').insertAdjacentHTML('beforeend', `<label><input type="checkbox" checked disabled>${esc(v)}</label>`);
+      document.getElementById('ex').value='';
+    };
+    document.getElementById('go').onclick = async () => {
+      const name = document.getElementById('tn').value.trim(), er = document.getElementById('er');
+      if(!name) return er.textContent = '请写名字';
+      const party = [{name, word:document.getElementById('wd').value.trim()}, ...extra.map(n=>({name:n}))];
+      this.busy(true);
+      try{ const c = await rpc('walk_in', {p_cohort:this.st.cohort, p_name:name, p_people:party}); this.stepDone(c, false); }
+      catch(e){ this.busy(false); er.textContent = errText(e); }
+    };
+  },
+
+  stepDone(c, again){
+    const owe = c.walkin && !c.paid ? c.people.length : (c.unpaid||0);
+    this.show(`<div class="done">
+      <div class="star">⭐</div>
+      <div class="big">${again?'你们都签到了':'欢迎回家'}</div>
+      <div class="hint" style="margin:0">${esc(c.name)} · ${esc(short(c.cohort))}</div>
+      <div class="tickets">${c.people.map(p=>`<div><span>${esc(p.name)}</span><b>${String(p.lotto).padStart(3,'0')}</b></div>`).join('')}</div>
+      <div class="hint">这是你们的抽奖号码，截图保存一下 📸<br>抬头看看大屏幕，你们的星已经亮了。</div>
+      ${owe?`<div class="note">💰 还有 <b>${owe} 位</b>没付款（RM88/pax，共 RM${owe*88}）。<br>请到门口找工作人员付款，谢谢！</div>`:''}
+      <button class="ghost" id="again">帮另一家人签到</button>
+    </div>`);
+    document.getElementById('again').onclick = () => this.start();
+  }
+};
+
+/* =================== 工作人员页 =================== */
+const S = {
+  ready:false, pin:'', members:[], regs:[],
+  async open(){
+    if(this.ready) return this.render();
+    const saved = ss.getItem('qm_pin');
+    if(saved && await this.tryPin(saved)) return;
+    document.getElementById('pinGo').onclick = async () => {
+      const v = document.getElementById('pin').value.trim();
+      if(!(await this.tryPin(v))) document.getElementById('pinErr').textContent = 'PIN 不对，或者网络有问题。';
+    };
+  },
+  async tryPin(pin){
+    try{
+      const d = await rpc('staff_data', {p_pin:pin});
+      this.pin = pin; ss.setItem('qm_pin', pin); this.members = d.members||[]; this.regs = d.regs||[]; this.ready = true;
+      document.getElementById('pinbox').classList.add('hidden'); document.getElementById('staffMain').classList.remove('hidden');
+      this.render(); return true;
+    }catch(e){ return false; }
+  },
+  async reload(){ try{ const d = await rpc('staff_data', {p_pin:this.pin}); this.members=d.members||[]; this.regs=d.regs||[]; this.render(); }catch(e){} },
+  findReg(cohort,name){ return this.regs.find(r=>r.cohort===cohort && norm(r.name)===norm(name)); },
+  rows(){
+    const out = [], seen = new Set(), L = load();
+    const push = (cohort, name) => {
+      const k = cohort+'|'+norm(name); if(seen.has(k)) return; seen.add(k);
+      out.push({cohort, name, r:this.findReg(cohort,name), c:L.checkins.find(x=>x.cohort===cohort && norm(x.name)===norm(name))});
+    };
+    this.members.forEach(m=>push(m.cohort,m.name)); this.regs.forEach(r=>push(r.cohort,r.name)); L.checkins.forEach(c=>push(c.cohort,c.name));
+    return out;
+  },
+  status(x){
+    if(x.c && ((x.c.walkin && !x.c.paid) || x.c.unpaid)) return ['walk','已签到 · 要收钱'];
+    if(x.c) return ['in','已签到'];
+    if(x.r) return ['reg','已报名'];
+    return ['','没报名'];
+  },
+  render(){
+    if(!this.ready) return;
+    const rows = this.rows(), L = load();
+    const regCount = this.regs.reduce((a,r)=>a+1+(r.guests||[]).length,0);
+    const inPeople = L.checkins.reduce((a,c)=>a+c.people.length,0);
+    const owe = L.checkins.reduce((a,c)=>a+(c.walkin&&!c.paid?c.people.length:(c.unpaid||0)),0);
+    document.getElementById('stats').innerHTML =
+      `<div class="stat"><b>${inPeople}</b><span>已到场人数</span></div>
+       <div class="stat"><b>${regCount}</b><span>报名人数（含家人朋友）</span></div>
+       <div class="stat"><b>${L.checkins.length}</b><span>已签到的家庭</span></div>
+       <div class="stat"><b>${owe}</b><span>要收钱的人数（RM${owe*88}）</span></div>`;
+    if(document.activeElement && document.activeElement.closest && document.activeElement.closest('#tb')) return;
+    const q = norm(document.getElementById('sq').value), f = document.getElementById('sf').value;
+    const list = rows.filter(x => {
+      if(q && !norm(x.name).includes(q) && !(x.c&&x.c.people.some(p=>norm(p.name).includes(q))) && !(x.r&&(x.r.guests||[]).some(g=>norm(g).includes(q)))) return false;
+      const [k] = this.status(x);
+      if(f==='reg') return k==='reg'; if(f==='in') return k==='in'||k==='walk'; if(f==='walk') return k==='walk'; if(f==='none') return k==='';
+      return true;
+    });
+    document.getElementById('tb').innerHTML = list.map((x,i) => {
+      const [k,label] = this.status(x);
+      const n = x.c ? x.c.people.length : (x.r ? 1+(x.r.guests||[]).length : '');
+      const nums = x.c ? x.c.people.map(p=>String(p.lotto).padStart(3,'0')).join(' ') : '';
+      let btn = !x.c ? `<button data-i="${i}" data-a="in">帮他签到</button>` : (k==='walk' ? `<button data-i="${i}" data-a="paid">已收钱</button>` : `<button data-i="${i}" data-a="more">加人</button>`);
+      return `<tr><td>${esc(short(x.cohort))}</td><td>${esc(x.name)}${x.r&&x.r.guests&&x.r.guests.length?`<div class="small">+ ${x.r.guests.map(esc).join('、')}</div>`:''}</td>
+        <td><span class="pill ${k}">${label}</span></td><td>${n}</td><td class="small">${nums}</td><td>${btn}</td></tr>`;
+    }).join('');
+    document.querySelectorAll('#tb button').forEach(b => b.onclick = async () => {
+      const x = list[+b.dataset.i];
+      try{
+        if(b.dataset.a==='paid'){ await rpc('staff_paid', {p_pin:this.pin, p_id:x.c.id}); }
+        else if(b.dataset.a==='more'){
+          const v = await ask('帮 '+x.name+' 加人', '后来才到的家人朋友，用逗号分开。', [{label:'名字'}]); if(!v) return;
+          await rpc('staff_checkin', {p_pin:this.pin, p_cohort:x.cohort, p_name:x.name, p_people:splitNames(v[0]).map(n=>({name:n, extra:!x.r})), p_walkin:false});
+        } else if(x.r){
+          const v = await ask('帮 '+x.name+' 签到', '没来的名字删掉，多来的加上，用逗号分开。', [{label:'今天来了谁', value:[x.r.name, ...(x.r.guests||[])].join('，')}]); if(!v) return;
+          const regSet = new Set([x.r.name, ...(x.r.guests||[])].map(norm));
+          await rpc('staff_checkin', {p_pin:this.pin, p_cohort:x.cohort, p_name:x.name, p_people:splitNames(v[0]).map(n=>({name:n, word:n===x.r.name?x.r.word:'', extra:!regSet.has(norm(n))})), p_walkin:false});
+        } else {
+          const v = await ask(x.name+' 没有报名', '现场补上，记得收钱（RM88/pax）。', [{label:'还有谁一起来？用逗号分开，没有就留空', ph:'例如：太太，儿子'}]); if(!v) return;
+          await rpc('staff_checkin', {p_pin:this.pin, p_cohort:x.cohort, p_name:x.name, p_people:[{name:x.name}, ...splitNames(v[0]).map(n=>({name:n}))], p_walkin:true});
+        }
+        poll();
+      }catch(e){ await ask('没成功', errText(e), []); }
+    });
+  }
+};
+document.getElementById('sq').oninput = () => S.render();
+document.getElementById('sf').onchange = () => S.render();
+document.getElementById('addWalk').onclick = async () => {
+  const v = await ask('现场加人', '名单里没有的人，在这里加。', [{label:'身份', options:[...COHORTS, STAFF, GUEST]},{label:'名字'},{label:'还有谁一起来？用逗号分开，没有就留空'}]);
+  if(!v || !v[1].trim()) return;
+  const name = v[1].trim();
+  try{ await rpc('staff_checkin', {p_pin:S.pin, p_cohort:v[0], p_name:name, p_people:[{name}, ...splitNames(v[2]).map(n=>({name:n}))], p_walkin:!S.findReg(v[0],name)}); poll(); }
+  catch(e){ await ask('没成功', errText(e), []); }
+};
+document.getElementById('reset').onclick = async () => {
+  const v = await ask('清空所有签到和抽奖记录？', '大屏幕的星星和所有抽奖号码都会消失，不能复原。报名资料会保留。', []);
+  if(v){ try{ await rpc('staff_reset', {p_pin:S.pin}); poll(); }catch(e){ await ask('没成功', errText(e), []); } }
+};
+document.getElementById('sim').onclick = async () => {
+  const L = load();
+  const pool = S.members.filter(m=>!L.checkins.some(c=>c.cohort===m.cohort && norm(c.name)===norm(m.name)));
+  const words = ['忙碌','重新出发','当了爸爸','在学放下','感恩','突破','回家','好奇','勇敢','平静'];
+  for(let i=0;i<10 && pool.length;i++){
+    const m = pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    try{ await rpc('staff_checkin', {p_pin:S.pin, p_cohort:m.cohort, p_name:m.name, p_people:[{name:m.name, word:words[i%10]}], p_walkin:false}); }catch(e){}
+    await new Promise(r=>setTimeout(r,600));
+  }
+  poll();
+};
+
+/* CSV 导入：按 Lark Results 的栏位名称读取 */
+function parseCSV(t){
+  const rows=[]; let row=[], cur='', q=false;
+  t = t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(q){ if(ch==='"'){ if(t[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+    else if(ch==='"') q=true; else if(ch===','){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&t[i+1]==='\n') i++; row.push(cur); rows.push(row); row=[]; cur=''; }
+    else cur+=ch;
+  }
+  if(cur||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(c=>c.trim()));
+}
+document.getElementById('doImport').onclick = async () => {
+  const rows = parseCSV(document.getElementById('csv').value);
+  const msg = document.getElementById('importMsg');
+  if(rows.length<2) return msg.textContent='没有读到资料，请检查有没有贴对。';
+  const h = rows[0].map(x=>x.trim());
+  const col = k => h.findIndex(x=>x.includes(k));
+  const iC=col('第几期'), iSel=col('选你的名字'), iTyped=col('填你的名字'), iW=col('WhatsApp'), iWord=col('用一个词');
+  const iG=[1,2,3,4,5].map(n=>h.findIndex(x=>new RegExp('第\\s*'+n+'\\s*位').test(x)));
+  if(iC<0||iW<0) return msg.textContent='找不到「第几期」或「WhatsApp」栏位，请确认是从 Results 导出的。';
+  const out = rows.slice(1).map(r => ({
+    cohort:(r[iC]||'').trim(),
+    name:((iSel>=0&&r[iSel])||(iTyped>=0&&r[iTyped])||'').trim(),
+    whatsapp:digits(r[iW]),
+    guests:iG.filter(i=>i>=0).map(i=>(r[i]||'').trim()).filter(Boolean),
+    word:iWord>=0?(r[iWord]||'').trim():''
+  })).filter(r=>r.cohort&&r.name);
+  try{
+    const n = await rpc('staff_import', {p_pin:S.pin, p_rows:out});
+    msg.textContent = `导入了 ${n} 份报名，共 ${out.reduce((a,r)=>a+1+r.guests.length,0)} 人。`;
+    document.getElementById('csv').value=''; S.reload();
+  }catch(e){ msg.textContent = errText(e); }
+};
+
+/* =================== 大屏幕 =================== */
+const Sky = {
+  cv:null, ctx:null, W:0, H:0, stars:[], bg:[], mode:'sky', known:new Set(), queue:[], running:false, t0:0,
+  start(){
+    if(this.running) return; this.running = true;
+    this.cv = document.getElementById('sky'); this.ctx = this.cv.getContext('2d');
+    const rs = () => { const d=devicePixelRatio||1; this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.ctx.setTransform(d,0,0,d,0,0); this.layout(); };
+    addEventListener('resize', rs); rs();
+    this.bg = Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.1+.2,p:Math.random()*6}));
+    this.sync(true);
+    const loop = t => { this.draw(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop);
+    setInterval(()=>this.nextToast(), 2600);
+  },
+  home(){ // 散开时的位置：避开标题和底部文字
+    return {x: .06 + Math.random()*.88, y: .2 + Math.random()*.62};
+  },
+  flame(i,n){ // 一团火的形状
+    const u = (i+.5)/n, y = Math.pow(Math.random(),.85);
+    const half = .16*Math.pow(Math.sin(Math.PI*Math.min(1,y*1.15+.05)),.9)*(1-y*.55);
+    const x = .5 + (Math.random()*2-1)*half*(.35+.65*Math.random()) + Math.sin(y*7+u*3)*.015*y;
+    return {x, y: .86 - y*.62};
+  },
+  layout(){ const n=this.stars.length; this.stars.forEach((s,i)=>{ const p = this.mode==='fire' ? this.flame(i,n) : s.home; s.tx=p.x; s.ty=p.y; }); },
+  sync(first){
+    if(!this.running) return;
+    const s = load(); let n=0;
+    for(const c of s.checkins) for(const p of c.people){
+      n++; const id = c.id+'|'+p.lotto;
+      if(this.known.has(id)) continue; this.known.add(id);
+      const home = this.home();
+      const st = {id, name:p.name, word:p.word, cohort:c.cohort, home, x:home.x, y:first?home.y:1.05, tx:home.x, ty:home.y, born:performance.now(), tw:Math.random()*6};
+      if(this.mode==='fire'){ const f=this.flame(this.stars.length,this.stars.length+1); st.tx=f.x; st.ty=f.y; }
+      this.stars.push(st);
+      if(!first) this.queue.push(st);
+    }
+    // 清空后重来
+    if(n < this.stars.length){ this.stars=[]; this.known=new Set(); this.queue=[]; return this.sync(true); }
+    document.getElementById('cnt').textContent = n;
+  },
+  nextToast(){
+    const st = this.queue.shift(); const el = document.getElementById('toast');
+    if(!st){ el.classList.remove('show'); return; }
+    el.querySelector('.n').textContent = st.name;
+    el.querySelector('.w').textContent = st.word ? '「'+st.word+'」' : '';
+    el.querySelector('.c').textContent = st.cohort.replace(' (朋友/家人)','') + ' · 回家了';
+    el.classList.add('show'); st.hl = performance.now();
+  },
+  draw(t){
+    const c=this.ctx, W=this.W, H=this.H; c.clearRect(0,0,W,H);
+    for(const b of this.bg){ const a=.25+.25*Math.sin(t/900+b.p); c.fillStyle=`rgba(255,240,210,${a})`; c.beginPath(); c.arc(b.x*W,b.y*H,b.r,0,7); c.fill(); }
+    const fire = this.mode==='fire';
+    if(fire && this.stars.length){ // 火光
+      const g=c.createRadialGradient(W*.5,H*.7,10,W*.5,H*.62,H*.42); g.addColorStop(0,'rgba(255,140,40,.28)'); g.addColorStop(1,'rgba(255,60,20,0)');
+      c.fillStyle=g; c.fillRect(0,0,W,H);
+    }
+    c.font = `${Math.max(11,H*.015)}px "PingFang SC",sans-serif`; c.textAlign='center';
+    for(const s of this.stars){
+      const k = fire ? .035 : .04;
+      s.x += (s.tx-s.x)*k; s.y += (s.ty-s.y)*k;
+      let fx=0, fy=0; if(fire){ fx=Math.sin(t/260+s.tw)*.004; fy=Math.sin(t/180+s.tw*2)*.006; }
+      const X=(s.x+fx)*W, Y=(s.y+fy)*H;
+      const age=(t-s.born)/1000, hl = s.hl ? Math.max(0,1-(t-s.hl)/2600) : 0;
+      const tw=.7+.3*Math.sin(t/500+s.tw);
+      const r = (fire?2.2:2.6)*tw + Math.max(0,1.5-age)*6 + hl*6;
+      const col = fire ? `255,${150+Math.floor(80*(1-s.ty))},${60}` : '255,226,150';
+      const g=c.createRadialGradient(X,Y,0,X,Y,r*5); g.addColorStop(0,`rgba(${col},.95)`); g.addColorStop(.25,`rgba(${col},.45)`); g.addColorStop(1,`rgba(${col},0)`);
+      c.fillStyle=g; c.beginPath(); c.arc(X,Y,r*5,0,7); c.fill();
+      c.fillStyle='#fffaf0'; c.beginPath(); c.arc(X,Y,r*.55,0,7); c.fill();
+      if(!fire && (hl>0 || this.stars.length<=60)){ c.fillStyle=`rgba(246,231,200,${hl>0?.95:.55})`; c.fillText(s.name, X, Y+r*5+H*.012); }
+    }
+  },
+  gather(){ this.mode='fire'; this.layout(); },
+  scatter(){ this.mode='sky'; this.layout(); },
+};
+document.getElementById('bGather').onclick = () => Sky.gather();
+document.getElementById('bScatter').onclick = () => Sky.scatter();
+document.getElementById('bFull').onclick = () => document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+
+/* 抽奖：只抽已签到的人，中过的不再中 */
+
+/* 抽奖：由资料库抽，只抽已签到、还没中过的号码 */
+let rolling=false;
+async function draw(){
+  if(rolling) return;
+  let pin = ss.getItem('qm_pin');
+  if(!pin){ const v = await ask('抽奖要工作人员 PIN', '', [{label:'PIN'}]); if(!v) return; pin = v[0].trim(); }
+  const L = load(); const pool=[]; L.checkins.forEach(c=>c.people.forEach(p=>{ if(!L.drawn.includes(p.lotto)) pool.push(p); }));
+  const box=document.getElementById('lotto'); box.classList.remove('hidden');
+  const num=document.getElementById('lnum'), who=document.getElementById('lwho'), who2=document.getElementById('lwho2');
+  if(!pool.length){ num.textContent='—'; who.textContent='没有可以抽的号码了'; who2.textContent=''; return; }
+  rolling=true; who.textContent=''; who2.textContent='';
+  let win=null, err=null; rpc('staff_draw',{p_pin:pin}).then(w=>{win=w; ss.setItem('qm_pin',pin);}, e=>{err=e;});
+  let k=0;
+  const iv=setInterval(()=>{ num.textContent=String(pool[Math.floor(Math.random()*pool.length)].lotto).padStart(3,'0');
+    if(++k>34 && (win||err)){ clearInterval(iv); rolling=false;
+      if(err){ num.textContent='—'; who.textContent=errText(err); return; }
+      num.textContent=String(win.lotto).padStart(3,'0'); who.textContent=win.name; who2.textContent=short(win.cohort); poll(); } }, 70);
+}
+document.getElementById('bDraw').onclick = draw;
+document.getElementById('lclose').onclick = () => document.getElementById('lotto').classList.add('hidden');
+addEventListener('keydown', e => {
+  if(document.getElementById('screen').classList.contains('hidden') || !document.getElementById('dlg').classList.contains('hidden')) return;
+  const k=e.key.toLowerCase();
+  if(k==='f') Sky.gather(); else if(k==='s') Sky.scatter(); else if(k==='l') draw();
+  else if(k==='escape') document.getElementById('lotto').classList.add('hidden');
+});
+
+route();
+}
+</script>
+</body>
+</html>

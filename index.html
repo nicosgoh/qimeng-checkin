@@ -113,12 +113,12 @@ details.panel[open] summary::after{content:"  ⌄"}
 @media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.gh .gname{min-width:5em}}
 
 /* ---------- 大屏幕 ---------- */
-#screen{position:fixed;inset:0;background:radial-gradient(ellipse 110% 85% at 50% 58%,#45160f 0,#2c0c0c 48%,#170506 100%);overflow:hidden;color:#f6e7c8}
+#screen{position:fixed;inset:0;background:#2a0705;overflow:hidden;color:#f6e7c8}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .count b,#idle,.toast .n,#lotto,.title p{font-family:"Noto Serif SC","Songti SC","STSong",serif}
 .title{position:absolute;top:2.6vh;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
-.title .tt{height:22vh;display:block;margin:0 auto}
-.title .lg{height:3.4vh;display:block;margin:.6vh auto 0}
+.title .tt{height:22vh;display:block;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(to top left,transparent 0,transparent 9%,#000 17%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(to top left,transparent 0,transparent 9%,#000 17%);mask-composite:intersect}
+.title .lg{height:3.4vh;display:block;margin:.6vh auto 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .title p{font-size:2vh;color:#e8c98a;margin-top:1vh;letter-spacing:.5vh;min-height:2.6vh;transition:opacity .6s}
 .title p.swap{opacity:0}
 #ys{position:absolute;left:50%;top:27vh;height:73vh;transform:translateX(-50%) scale(1.03);opacity:0;transition:opacity 2s,transform 6s ease-out;pointer-events:none;
@@ -681,7 +681,6 @@ const Sky = {
     const W=this.W, H=this.H, d=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=W*d; cv.height=H*d;
     const c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.globalCompositeOperation='lighter';
     const glow=(x,y,r,col,a)=>{ const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.fillRect(0,0,W,H); };
-    glow(W*.5,H*.13,H*.42,'200,120,50',.14);   /* 标题后面一点暖光 */
     glow(W*.5,H*1.1,W*.6,'190,70,35',.12);     /* 底部一点火光 */
     for(let i=0;i<1300;i++){ const x=Math.random()*W, y=Math.random()*H, r=Math.random()*.7+.2;
       c.fillStyle=`rgba(255,${215+Math.floor(Math.random()*30)},${170+Math.floor(Math.random()*50)},${.08+Math.random()*.3})`; c.fillRect(x,y,r,r); }
@@ -835,7 +834,7 @@ const Sky = {
       const r=H*.0055*p.sz; c.globalAlpha=p.life; c.drawImage(this.spr[p.spr], p.x*W-r, p.y*H-r, r*2, r*2); return true; });
     /* 四周压暗一点 */
     c.globalCompositeOperation='source-over'; c.globalAlpha=1;
-    const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(10,0,0,.55)');
+    const v=c.createRadialGradient(W/2,H*.4,Math.min(W,H)*.55,W/2,H*.4,Math.max(W,H)*.8); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(8,0,0,.45)');
     c.fillStyle=v; c.fillRect(0,0,W,H);
   },
   setMode(m){ this.mode=m; document.getElementById('ys').classList.toggle('on', m==='fire'); document.getElementById('toast').classList.toggle('dim', m!=='sky'); this.layout(); this.setTitle(); },
@@ -906,7 +905,7 @@ function keyOut(img){
   }catch(e){} };
   img.complete && img.naturalWidth ? go() : (img.onload=go);
 }
-document.querySelectorAll('#screen .title img').forEach(keyOut);
+/* 标题直接用海报原图：背景色跟原图一样，所以不用去背 */
 /* 大屏幕的按钮：动一下鼠标才出现，3 秒后自己藏起来 */
 { let tm; const ctrl=document.querySelector('#screen .ctrl'), scr=document.getElementById('screen');
   addEventListener('mousemove',()=>{ ctrl.classList.add('show'); scr.classList.remove('idle-mouse'); clearTimeout(tm); tm=setTimeout(()=>{ ctrl.classList.remove('show'); scr.classList.add('idle-mouse'); },3000); }); }

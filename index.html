@@ -113,17 +113,18 @@ details.panel[open] summary::after{content:"  ⌄"}
 @media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.gh .gname{min-width:5em}}
 
 /* ---------- 大屏幕 ---------- */
-#screen{position:fixed;inset:0;background:radial-gradient(ellipse 130% 70% at 50% 125%,#5a1e12 0,#2a0e18 26%,#120a22 55%,#05050e 100%);overflow:hidden;color:#f6e7c8}
+#screen{position:fixed;inset:0;background:radial-gradient(ellipse 110% 85% at 50% 58%,#45160f 0,#2c0c0c 48%,#170506 100%);overflow:hidden;color:#f6e7c8}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.title,.count b,#idle,.toast .n,#lotto{font-family:"Noto Serif SC","Songti SC","STSong",serif}
-.title{position:absolute;top:3.6vh;left:0;right:0;text-align:center;pointer-events:none;transition:opacity .6s,transform .6s}
-.title.swap{opacity:0;transform:translateY(-1.2vh)}
-.title h1{display:inline-block;font-size:6.2vh;font-weight:900;letter-spacing:.7vh;line-height:1.25;
-  background:linear-gradient(100deg,#b07a2a 0%,#f5d68e 22%,#fff6dc 36%,#ecc067 52%,#b07a2a 70%,#f5d68e 86%,#fff6dc 100%);background-size:220% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 2.4vh rgba(240,170,70,.38));animation:sheen 10s linear infinite}
-@keyframes sheen{to{background-position:-220% 0}}
-.title p{font-size:2.05vh;color:#dcc398;margin-top:1.3vh;letter-spacing:.55vh;display:flex;align-items:center;justify-content:center;gap:1.8vh}
-.title p::before,.title p::after{content:"";width:9vh;height:1px;background:linear-gradient(90deg,transparent,#c9a25c,transparent)}
+.count b,#idle,.toast .n,#lotto,.title p{font-family:"Noto Serif SC","Songti SC","STSong",serif}
+.title{position:absolute;top:2.6vh;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
+.title .tt{height:20vh;display:block;margin:0 auto;
+  -webkit-mask-image:linear-gradient(to top left,transparent 0,transparent 7%,#000 16%);mask-image:linear-gradient(to top left,transparent 0,transparent 7%,#000 16%)}
+.title .lg{height:3.4vh;display:block;margin:.6vh auto 0}
+.title p{font-size:2vh;color:#e8c98a;margin-top:1vh;letter-spacing:.5vh;min-height:2.6vh;transition:opacity .6s}
+.title p.swap{opacity:0}
+#ys{position:absolute;left:50%;top:27vh;height:73vh;transform:translateX(-50%) scale(1.03);opacity:0;transition:opacity 2s,transform 6s ease-out;pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 48% 52% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 48% 52% at 50% 50%,#000 55%,transparent 100%)}
+#ys.on{opacity:1;transform:translateX(-50%) scale(1)}
 .count{position:absolute;right:3.4vw;top:3.4vh;text-align:right;pointer-events:none}
 .count b{font-weight:900;font-size:8.4vh;line-height:1;display:block;background:linear-gradient(180deg,#fff6dc 0%,#f0c868 58%,#b07a2a 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 1.8vh rgba(240,185,80,.5))}
@@ -147,7 +148,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 .ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:.12;transition:opacity .3s;z-index:5}
 .ctrl:hover{opacity:1}
 .ctrl button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#f6e7c8;border-radius:999px;padding:8px 14px;font-size:13px}
-#lotto{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+#lotto{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 46%,#6e1c10 0,#2a0a10 45%,#08050c 100%)}
 #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #lotto .lab{font-size:2.8vh;color:#f0c868;letter-spacing:1.2vh;display:flex;align-items:center;gap:2vh}
@@ -199,7 +200,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 
 <!-- ================= 工作人员页 ================= -->
 <main id="staff" class="hidden">
-  <h2>门口签到 · 工作人员</h2>
+  <h2>门口签到 · 工作人员 <a href="#screen" style="font-size:14px;font-weight:400;color:var(--muted);margin-left:8px">打开大屏幕 ›</a></h2>
   <p class="small">来宾扫码就会自己签到。这里用来帮不会扫码的长辈、处理现场报名和收钱。</p>
   <div id="pinbox" class="panel">
     <b>输入工作人员 PIN</b>
@@ -238,8 +239,9 @@ details.panel[open] summary::after{content:"  ⌄"}
 
 <!-- ================= 大屏幕 ================= -->
 <main id="screen" class="hidden">
+  <img id="ys" src="yeesang.jpg" alt="">
   <canvas id="sky"></canvas>
-  <div class="title"><h1>聚是一团火，散是满天星</h1><p>启蒙运动 · 2027 丁未年 新春晚宴</p></div>
+  <div class="title"><img class="tt" src="title.jpg" alt="聚是一团火，散是满天星"><img class="lg" src="logo-line.jpg" alt="启蒙运动 2027 新春晚宴"><p></p></div>
   <div class="count"><b id="cnt">0</b><span>颗星回家了</span></div>
   <div id="idle">灯亮着，位子留好了<br>等你回家</div>
   <div class="toast" id="toast"><div class="wl">✦ 欢迎回家 ✦</div><div class="n"></div><div class="w"></div><div class="c"></div></div>
@@ -327,7 +329,7 @@ const errText = e => ({not_found:'找不到这个号码的报名，请检查号�
 function route(){
   const m = ({'#staff':'staff','#screen':'screen'})[location.hash] || 'phone';
   for(const id of ['phone','staff','screen']) document.getElementById(id).classList.toggle('hidden', id!==m);
-  document.getElementById('modes').classList.toggle('hidden', m==='phone');
+  document.getElementById('modes').classList.toggle('hidden', m!=='staff');
   document.querySelectorAll('#modes a').forEach(a => a.classList.toggle('on', a.dataset.m===m));
   document.body.style.background = m==='screen' ? '#07040c' : '';
   if(m==='phone') P.start();
@@ -646,7 +648,7 @@ const Sky = {
   start(){
     if(this.running) return; this.running = true;
     this.cv = document.getElementById('sky'); this.ctx = this.cv.getContext('2d');
-    this.spr = {gold:this.sprite('255,214,150'), fire:this.sprite('255,140,50'), white:this.sprite('255,250,240'), blue:this.sprite('200,215,255')};
+    this.spr = {gold:this.sprite('255,206,130'), fire:this.sprite('255,140,50'), white:this.sprite('255,246,228'), blue:this.sprite('255,225,190'), pg:this.starSprite('#fff1c4','#f0c060','#b8801e','255,200,110'), pr:this.starSprite('#ffd0b0','#e0452a','#9e1f12','255,120,70')};
     const rs = () => { const d=Math.min(2,devicePixelRatio||1); this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.ctx.setTransform(d,0,0,d,0,0); this.paintStill(); this.wordPts=null; if(this.mode==='word') this.toWord(); };
     addEventListener('resize', rs);
     /* 会闪的星星：一部分沿着银河 */
@@ -667,33 +669,42 @@ const Sky = {
     g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(.12,`rgba(${rgb},.7)`); g.addColorStop(.35,`rgba(${rgb},.16)`); g.addColorStop(1,`rgba(${rgb},0)`);
     c.fillStyle=g; c.fillRect(0,0,128,128); return s;
   },
+  /* 海报上那种五角星 */
+  starSprite(c1,c2,c3,glow){
+    const s=document.createElement('canvas'); s.width=s.height=128; const c=s.getContext('2d');
+    const g=c.createRadialGradient(64,64,0,64,64,64); g.addColorStop(0,`rgba(${glow},.55)`); g.addColorStop(.3,`rgba(${glow},.16)`); g.addColorStop(1,`rgba(${glow},0)`);
+    c.fillStyle=g; c.fillRect(0,0,128,128);
+    c.beginPath(); for(let i=0;i<10;i++){ const a=-Math.PI/2+i*Math.PI/5, r=i%2?9:22; c.lineTo(64+Math.cos(a)*r,64+Math.sin(a)*r); } c.closePath();
+    const f=c.createLinearGradient(48,42,80,86); f.addColorStop(0,c1); f.addColorStop(.5,c2); f.addColorStop(1,c3);
+    c.shadowColor=`rgba(${glow},.9)`; c.shadowBlur=10; c.fillStyle=f; c.fill(); return s;
+  },
   /* 不动的底图：银河的光带和几千颗很淡的小星 */
   paintStill(){
     const W=this.W, H=this.H, d=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=W*d; cv.height=H*d;
     const c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.globalCompositeOperation='lighter';
     const ang=Math.atan2(-.8*H, W);
     const blob=(x,y,rx,ry,col,a)=>{ c.save(); c.translate(x,y); c.rotate(ang); c.scale(1,ry/rx); const g=c.createRadialGradient(0,0,0,0,0,rx); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.beginPath(); c.arc(0,0,rx,0,7); c.fill(); c.restore(); };
-    for(let i=0;i<9;i++){ const u=.05+i*.11+Math.random()*.04; blob(u*W,(.92-u*.8)*H,W*(.18+Math.random()*.12),H*(.07+Math.random()*.05),i%3?'175,165,225':'235,185,155',.11+Math.random()*.07); }
-    blob(W*.5,H*1.05,W*.7,H*.35,'210,90,40',.16);
+    for(let i=0;i<9;i++){ const u=.05+i*.11+Math.random()*.04; blob(u*W,(.92-u*.8)*H,W*(.18+Math.random()*.12),H*(.07+Math.random()*.05),i%3?'230,170,120':'200,120,90',.04+Math.random()*.03); }
+    blob(W*.5,H*1.05,W*.7,H*.35,'210,90,40',.12);
     for(let i=0;i<4200;i++){
       const band=Math.random()<.6, u=Math.random(), off=(Math.random()+Math.random()+Math.random()-1.5)*.09;
       const x=(band?u:Math.random())*W, y=(band?.92-u*.8+off:Math.random())*H, r=Math.random()*.75+.15;
-      c.fillStyle=`rgba(${Math.random()<.3?'205,215,255':'255,244,225'},${.22+Math.random()*.55})`; c.fillRect(x,y,r,r);
+      c.fillStyle=`rgba(${Math.random()<.3?'255,190,140':'255,236,205'},${.18+Math.random()*.5})`; c.fillRect(x,y,r,r);
     }
     this.still=cv;
   },
   /* 每一期是天上的一个星座 */
-  center(g){ const i=Math.max(0,GROUPS.indexOf(g)), u=i/(GROUPS.length-1); return {x:.09+.82*u, y:(i%2?.63:.36)+.03*Math.sin(i*1.7)}; },
+  center(g){ const i=Math.max(0,GROUPS.indexOf(g)), u=i/(GROUPS.length-1); return {x:.08+.84*u, y:(i%2?.68:.44)+.025*Math.sin(i*1.7)}; },
   home(g,k){
     const c=this.center(g), a=k*2.39996+GROUPS.indexOf(g), r=.027*Math.sqrt(k), asp=this.H/this.W;
     const x=c.x+Math.cos(a)*r*asp*1.2+(Math.random()-.5)*.01, y=c.y+Math.sin(a)*r+(Math.random()-.5)*.016;
-    return {x:Math.min(.97,Math.max(.03,x)), y:Math.min(.8,Math.max(.18,y))};
+    return {x:Math.min(.97,Math.max(.03,x)), y:Math.min(.84,Math.max(.3,y))};
   },
   flame(){
     const y=Math.pow(Math.random(),1.35), asp=this.H/this.W;
-    const w=.24*Math.sqrt(Math.min(1,y/.16+.05))*Math.pow(1-y,1.15)*(y<.16?1:1+.15*Math.sin(y*9));
+    const w=.17*Math.sqrt(Math.min(1,y/.16+.05))*Math.pow(1-y,1.15)*(y<.16?1:1+.15*Math.sin(y*9));
     const x=.5+(Math.random()*2-1)*w*Math.sqrt(Math.random())*asp*1.15+Math.sin(y*6.5)*.025*y*asp;
-    return {x, y:.74-y*.56};
+    return {x, y:.86-y*.44};
   },
   /* 把「启蒙运动」四个字变成一堆点 */
   async textPoints(){
@@ -713,7 +724,7 @@ const Sky = {
   layout(){
     const n=this.stars.length;
     if(this.mode==='sky'){ this.stars.forEach(s=>{s.tx=s.home.x; s.ty=s.home.y;}); this.dust.forEach(d=>{d.ta=0;}); return; }
-    if(this.mode==='fire'){ this.stars.forEach(s=>{const p=this.flame(); s.tx=p.x; s.ty=p.y;}); this.dust.forEach(d=>{const p=this.flame(); d.tx=p.x; d.ty=p.y; d.ta=.75;}); return; }
+    if(this.mode==='fire'){ this.stars.forEach(s=>{const p=this.flame(); s.tx=p.x; s.ty=p.y;}); this.dust.forEach(d=>{const p=this.flame(); d.tx=p.x; d.ty=p.y; d.ta=.28;}); return; }
     const pts=this.wordPts||[]; if(!pts.length) return;
     this.stars.forEach((s,i)=>{ const p=pts[i%pts.length]; s.tx=p.x; s.ty=p.y; });
     this.dust.forEach((d,i)=>{ const p=pts[(n+i)%pts.length]; d.tx=p.x; d.ty=p.y; d.ta=1; });
@@ -727,7 +738,7 @@ const Sky = {
       const g=groupOf(c.cohort), k=this.stars.filter(s=>s.g===g).length, home=this.home(g,k);
       let link=null, best=1e9;
       for(const o of this.stars) if(o.g===g){ const dx=(o.home.x-home.x)*this.W/this.H, dy=o.home.y-home.y, d=dx*dx+dy*dy; if(d<best){best=d;link=o;} }
-      const st={id, name:p.name, word:p.word, cohort:c.cohort, g, home, link, x:home.x, y:home.y, tx:home.x, ty:home.y, born:first?now-9999:now, tw:Math.random()*6};
+      const st={id, name:p.name, word:p.word, cohort:c.cohort, g, home, link, red:Math.random()<.28, x:home.x, y:home.y, tx:home.x, ty:home.y, born:first?now-9999:now, tw:Math.random()*6};
       this.stars.push(st); if(!first) this.queue.push(st);
     }
     if(n<this.stars.length){ this.stars=[]; this.known=new Set(); this.queue=[]; this.cnt=0; return this.sync(true); }
@@ -739,13 +750,10 @@ const Sky = {
     this.setTitle();
   },
   setTitle(){
-    const box=document.querySelector('#screen .title'), h=box.querySelector('h1'), p=box.querySelector('p');
-    const [a,b] = this.mode==='fire' ? ['今晚，我们聚成一团火', this.cnt+' 颗星，回家了']
-      : this.mode==='word' ? ['满天星，都回家了', this.cnt+' 颗星 · 启蒙运动 2027 新春晚宴']
-      : ['聚是一团火，散是满天星','启蒙运动 · 2027 丁未年 新春晚宴'];
-    if(h.textContent===a && p.textContent===b) return;
-    if(h.textContent===a){ p.textContent=b; return; }
-    box.classList.add('swap'); setTimeout(()=>{ h.textContent=a; p.textContent=b; box.classList.remove('swap'); }, 600);
+    const p=document.querySelector('#screen .title p');
+    const b = this.mode==='fire' ? `今晚，${this.cnt} 颗星聚成一团火` : this.mode==='word' ? `满天星，都回家了 · ${this.cnt} 颗星` : (this.cnt ? `${this.cnt} 颗星，回家了` : '');
+    if(p.textContent===b) return;
+    p.classList.add('swap'); setTimeout(()=>{ p.textContent=b; p.classList.remove('swap'); }, 500);
   },
   nextToast(){
     const st=this.queue.shift(), el=document.getElementById('toast');
@@ -775,7 +783,7 @@ const Sky = {
     /* 火光 */
     if(m==='fire' && this.stars.length){
       const fl=.82+.18*Math.sin(t/120)*Math.sin(t/330), g=c.createRadialGradient(W*.5,H*.64,10,W*.5,H*.5,H*.55);
-      g.addColorStop(0,`rgba(255,150,50,${.36*fl})`); g.addColorStop(.45,`rgba(225,75,30,${.13*fl})`); g.addColorStop(1,'rgba(200,40,20,0)');
+      g.addColorStop(0,`rgba(255,150,50,${.16*fl})`); g.addColorStop(.45,`rgba(225,75,30,${.06*fl})`); g.addColorStop(1,'rgba(200,40,20,0)');
       c.globalAlpha=1; c.fillStyle=g; c.fillRect(0,0,W,H);
       for(let i=0;i<3;i++){ const s=this.dust[Math.floor(Math.random()*this.dust.length)];
         this.fx.push({x:s.x,y:s.y,vx:(Math.random()-.5)*.0006,vy:-(.0012+Math.random()*.0028),life:1,dec:.007+Math.random()*.01,sz:.5+Math.random()*.8,spr:'fire'}); }
@@ -789,7 +797,7 @@ const Sky = {
       d.a+=(d.ta-d.a)*.03; if(d.a<.01) continue;
       d.x+=(d.tx-d.x)*.03; d.y+=(d.ty-d.y)*.03;
       let fx=0, fy=0; if(m==='fire'){ fx=Math.sin(t/240+d.p)*.004; fy=Math.sin(t/170+d.p*2)*.006; }
-      const r=H*.0062*d.sz*(m==='word'?1.25:1)*(.75+.25*Math.sin(t/400+d.p)); c.globalAlpha=d.a*.9;
+      const r=H*.0062*d.sz*(m==='word'?1.7:1)*(.75+.25*Math.sin(t/400+d.p)); c.globalAlpha=Math.min(1,d.a*(m==='word'?1.3:.9));
       c.drawImage(m==='fire'?this.spr.fire:this.spr.gold,(d.x+fx)*W-r,(d.y+fy)*H-r,r*2,r*2);
     }
     /* 星座连线和期数 */
@@ -804,7 +812,7 @@ const Sky = {
         c.globalAlpha=.55; c.fillStyle='#e7c98e'; c.fillText(`${gShort(g)} · ${n}`, ce.x*W, y*H); }
     }
     /* 每一位来宾的星 */
-    const names = m==='sky' && this.stars.length<=36;
+    const names = m==='sky' && this.stars.length<=20;
     c.textAlign='center'; const nameFont=`${Math.max(11,H*.0135)}px "PingFang SC","Noto Sans SC",sans-serif`;
     for(const s of this.stars){
       const k = m==='sky' ? .045 : .03; s.x+=(s.tx-s.x)*k; s.y+=(s.ty-s.y)*k;
@@ -816,10 +824,13 @@ const Sky = {
       const r=H*.0042*tw*(m==='sky'?1:.85)*(1+bloom+hl*.8);
       c.globalCompositeOperation='lighter';
       /* 刚点亮：一圈光慢慢散开 */
-      if(age<2.2){ const p=age/2.2, R=H*(.01+.07*Math.pow(p,.6)); c.globalAlpha=(1-p)*.55; c.strokeStyle='rgba(255,226,170,1)'; c.lineWidth=1.2+1.5*(1-p);
+      if(age<2.2 && m==='sky'){ const p=age/2.2, R=H*(.01+.05*Math.pow(p,.6)); c.globalAlpha=(1-p)*.45; c.strokeStyle='rgba(255,226,170,1)'; c.lineWidth=1.2+1.5*(1-p);
         c.beginPath(); c.arc(X,Y,R,0,7); c.stroke(); }
-      c.globalAlpha=ease; c.drawImage(m==='fire'?this.spr.fire:this.spr.gold, X-r*7, Y-r*7, r*14, r*14);
-      c.globalAlpha=ease*.95; c.drawImage(this.spr.white, X-r*1.8, Y-r*1.8, r*3.6, r*3.6);
+      c.globalAlpha=ease*.7; c.drawImage(this.spr.gold, X-r*5, Y-r*5, r*10, r*10);
+      c.globalCompositeOperation='source-over'; c.globalAlpha=ease;
+      const S=r*(m==='sky'?8:m==='word'?4.5:6.5), rot=Math.sin(t/2600+s.tw)*.25;
+      c.save(); c.translate(X,Y); c.rotate(rot); c.drawImage(s.red?this.spr.pr:this.spr.pg, -S, -S, S*2, S*2); c.restore();
+      c.globalCompositeOperation='lighter';
       if(!names && hl<=0) continue;
       if(m==='sky'){ c.globalCompositeOperation='source-over'; c.globalAlpha=ease*(hl>0?.95:.55); c.fillStyle='#f6e7c8'; c.font=nameFont; c.fillText(s.name, X, Y+r*3+H*.017); }
     }
@@ -833,7 +844,7 @@ const Sky = {
     const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.45)');
     c.fillStyle=v; c.fillRect(0,0,W,H);
   },
-  setMode(m){ this.mode=m; document.getElementById('toast').classList.toggle('dim', m!=='sky'); this.layout(); this.setTitle(); },
+  setMode(m){ this.mode=m; document.getElementById('ys').classList.toggle('on', m==='fire'); document.getElementById('toast').classList.toggle('dim', m!=='sky'); this.layout(); this.setTitle(); },
   gather(){ this.dust.forEach(d=>{ if(d.a<.05){ d.x=Math.random(); d.y=Math.random(); } }); this.setMode('fire'); },
   scatter(){ this.setMode('sky'); },
   async toWord(){ this.dust.forEach(d=>{ if(d.a<.05){ d.x=Math.random(); d.y=Math.random(); } }); await this.textPoints(); this.setMode('word'); },
@@ -883,6 +894,18 @@ addEventListener('keydown', e => {
 });
 
 
+/* 标题图：把暗红底变透明，只留下金色字 */
+function keyOut(img){
+  const go=()=>{ try{
+    const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; const x=c.getContext('2d'); x.drawImage(img,0,0);
+    const d=x.getImageData(0,0,c.width,c.height), p=d.data;
+    for(let i=0;i<p.length;i+=4){ const v=Math.max(p[i]-44,p[i+1]-14,p[i+2]-14); const a=Math.max(0,Math.min(1,(v-6)/70));
+      p[i+3]=a*255; if(a>0){ p[i]=Math.min(255,44+(p[i]-44)/Math.max(a,.35)); p[i+1]=Math.min(255,14+(p[i+1]-14)/Math.max(a,.35)); p[i+2]=Math.min(255,14+(p[i+2]-14)/Math.max(a,.35)); } }
+    x.putImageData(d,0,0); img.onload=null; img.src=c.toDataURL('image/png');
+  }catch(e){} };
+  img.complete && img.naturalWidth ? go() : (img.onload=go);
+}
+document.querySelectorAll('#screen .title img').forEach(keyOut);
 route();
 }
 </script>

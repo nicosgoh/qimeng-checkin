@@ -117,8 +117,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .count b,#idle,.toast .n,#lotto,.title p{font-family:"Noto Serif SC","Songti SC","STSong",serif}
 .title{position:absolute;top:2.6vh;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
-.title .tt{height:20vh;display:block;margin:0 auto;
-  -webkit-mask-image:linear-gradient(to top left,transparent 0,transparent 7%,#000 16%);mask-image:linear-gradient(to top left,transparent 0,transparent 7%,#000 16%)}
+.title .tt{height:22vh;display:block;margin:0 auto;filter:drop-shadow(0 0 3vh rgba(240,170,70,.25))}
 .title .lg{height:3.4vh;display:block;margin:.6vh auto 0}
 .title p{font-size:2vh;color:#e8c98a;margin-top:1vh;letter-spacing:.5vh;min-height:2.6vh;transition:opacity .6s}
 .title p.swap{opacity:0}
@@ -131,7 +130,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 .count b.bump{animation:bump .8s ease}
 @keyframes bump{30%{transform:scale(1.2)}}
 .count span{font-size:1.9vh;color:#dcc398;letter-spacing:.35vh}
-#idle{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:3.4vh;color:#f0dcb2;letter-spacing:.7vh;line-height:1.9;opacity:0;transition:opacity 1.4s;pointer-events:none}
+#idle{position:absolute;left:0;right:0;top:50%;text-align:center;font-size:2.8vh;color:#e9cf9c;letter-spacing:.9vh;line-height:2;opacity:0;transition:opacity 1.4s;pointer-events:none}
 #idle.show{opacity:.85;animation:breathe 5s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.4}}
 .toast{position:absolute;left:50%;bottom:6.5vh;transform:translate(-50%,2.5vh) scale(.97);min-width:38vh;max-width:80vw;padding:2.2vh 7vh 2.6vh;text-align:center;border-radius:2.4vh;
@@ -145,8 +144,9 @@ details.panel[open] summary::after{content:"  ⌄"}
 .toast .w{font-size:2.7vh;color:#f5d68e;margin-top:.5vh;letter-spacing:.3vh}
 .toast .w:empty{display:none}
 .toast .c{display:inline-block;margin-top:1.3vh;font-size:1.6vh;color:#ead6ad;border:1px solid rgba(240,190,90,.38);border-radius:999px;padding:.35vh 1.6vh;letter-spacing:.25vh}
-.ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:.12;transition:opacity .3s;z-index:5}
-.ctrl:hover{opacity:1}
+.ctrl{position:absolute;left:2vw;bottom:2vh;display:flex;gap:8px;opacity:0;transition:opacity .6s;z-index:5}
+.ctrl.show,.ctrl:hover{opacity:1}
+#screen.idle-mouse{cursor:none}
 .ctrl button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#f6e7c8;border-radius:999px;padding:8px 14px;font-size:13px}
 #lotto{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
   background:radial-gradient(ellipse at 50% 46%,#6e1c10 0,#2a0a10 45%,#08050c 100%)}
@@ -652,9 +652,7 @@ const Sky = {
     const rs = () => { const d=Math.min(2,devicePixelRatio||1); this.W=innerWidth; this.H=innerHeight; this.cv.width=this.W*d; this.cv.height=this.H*d; this.ctx.setTransform(d,0,0,d,0,0); this.paintStill(); this.wordPts=null; if(this.mode==='word') this.toWord(); };
     addEventListener('resize', rs);
     /* 会闪的星星：一部分沿着银河 */
-    this.tw = Array.from({length:320},()=>{ const band=Math.random()<.45; const u=Math.random(), off=(Math.random()+Math.random()+Math.random()-1.5)*.12;
-      return band ? {x:u, y:.92-u*.8+off, r:Math.random()*1.3+.3, p:Math.random()*6, c:Math.random()<.3?'blue':'white'}
-                  : {x:Math.random(), y:Math.random(), r:Math.random()*1.2+.25, p:Math.random()*6, c:Math.random()<.25?'blue':'white'}; });
+    this.tw = Array.from({length:110},()=>({x:Math.random(), y:Math.random(), r:Math.random()*1.1+.3, p:Math.random()*6, c:'white'}));
     /* 星尘：聚成火或字的时候用来补满形状 */
     this.dust = Array.from({length:1300},()=>({x:Math.random(), y:Math.random(), tx:Math.random(), ty:Math.random(), a:0, ta:0, p:Math.random()*6, sz:.35+Math.random()*.6}));
     rs();
@@ -682,15 +680,11 @@ const Sky = {
   paintStill(){
     const W=this.W, H=this.H, d=Math.min(2,devicePixelRatio||1), cv=document.createElement('canvas'); cv.width=W*d; cv.height=H*d;
     const c=cv.getContext('2d'); c.setTransform(d,0,0,d,0,0); c.globalCompositeOperation='lighter';
-    const ang=Math.atan2(-.8*H, W);
-    const blob=(x,y,rx,ry,col,a)=>{ c.save(); c.translate(x,y); c.rotate(ang); c.scale(1,ry/rx); const g=c.createRadialGradient(0,0,0,0,0,rx); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.beginPath(); c.arc(0,0,rx,0,7); c.fill(); c.restore(); };
-    for(let i=0;i<9;i++){ const u=.05+i*.11+Math.random()*.04; blob(u*W,(.92-u*.8)*H,W*(.18+Math.random()*.12),H*(.07+Math.random()*.05),i%3?'230,170,120':'200,120,90',.04+Math.random()*.03); }
-    blob(W*.5,H*1.05,W*.7,H*.35,'210,90,40',.12);
-    for(let i=0;i<4200;i++){
-      const band=Math.random()<.6, u=Math.random(), off=(Math.random()+Math.random()+Math.random()-1.5)*.09;
-      const x=(band?u:Math.random())*W, y=(band?.92-u*.8+off:Math.random())*H, r=Math.random()*.75+.15;
-      c.fillStyle=`rgba(${Math.random()<.3?'255,190,140':'255,236,205'},${.18+Math.random()*.5})`; c.fillRect(x,y,r,r);
-    }
+    const glow=(x,y,r,col,a)=>{ const g=c.createRadialGradient(x,y,0,x,y,r); g.addColorStop(0,`rgba(${col},${a})`); g.addColorStop(1,`rgba(${col},0)`); c.fillStyle=g; c.fillRect(0,0,W,H); };
+    glow(W*.5,H*.13,H*.42,'200,120,50',.14);   /* 标题后面一点暖光 */
+    glow(W*.5,H*1.1,W*.6,'190,70,35',.12);     /* 底部一点火光 */
+    for(let i=0;i<1300;i++){ const x=Math.random()*W, y=Math.random()*H, r=Math.random()*.7+.2;
+      c.fillStyle=`rgba(255,${215+Math.floor(Math.random()*30)},${170+Math.floor(Math.random()*50)},${.08+Math.random()*.3})`; c.fillRect(x,y,r,r); }
     this.still=cv;
   },
   /* 每一期是天上的一个星座 */
@@ -769,7 +763,7 @@ const Sky = {
     c.globalCompositeOperation='lighter';
     /* 一闪一闪的星星 */
     for(const b of this.tw){
-      const a=.25+.55*Math.pow(.5+.5*Math.sin(t/(900+b.p*120)+b.p*5),2), X=b.x*W, Y=b.y*H, r=b.r*3.2;
+      const a=.15+.45*Math.pow(.5+.5*Math.sin(t/(1400+b.p*160)+b.p*5),2), X=b.x*W, Y=b.y*H, r=b.r*3;
       c.globalAlpha=a; c.drawImage(this.spr[b.c],X-r,Y-r,r*2,r*2);
     }
     /* 流星 */
@@ -841,7 +835,7 @@ const Sky = {
       const r=H*.0055*p.sz; c.globalAlpha=p.life; c.drawImage(this.spr[p.spr], p.x*W-r, p.y*H-r, r*2, r*2); return true; });
     /* 四周压暗一点 */
     c.globalCompositeOperation='source-over'; c.globalAlpha=1;
-    const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,.45)');
+    const v=c.createRadialGradient(W/2,H/2,Math.min(W,H)*.45,W/2,H/2,Math.max(W,H)*.75); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(10,0,0,.55)');
     c.fillStyle=v; c.fillRect(0,0,W,H);
   },
   setMode(m){ this.mode=m; document.getElementById('ys').classList.toggle('on', m==='fire'); document.getElementById('toast').classList.toggle('dim', m!=='sky'); this.layout(); this.setTitle(); },
@@ -896,16 +890,26 @@ addEventListener('keydown', e => {
 
 /* 标题图：把暗红底变透明，只留下金色字 */
 function keyOut(img){
+  const gold = img.classList.contains('tt');
   const go=()=>{ try{
     const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; const x=c.getContext('2d'); x.drawImage(img,0,0);
     const d=x.getImageData(0,0,c.width,c.height), p=d.data;
-    for(let i=0;i<p.length;i+=4){ const v=Math.max(p[i]-44,p[i+1]-14,p[i+2]-14); const a=Math.max(0,Math.min(1,(v-6)/70));
-      p[i+3]=a*255; if(a>0){ p[i]=Math.min(255,44+(p[i]-44)/Math.max(a,.35)); p[i+1]=Math.min(255,14+(p[i+1]-14)/Math.max(a,.35)); p[i+2]=Math.min(255,14+(p[i+2]-14)/Math.max(a,.35)); } }
+    for(let i=0;i<p.length;i+=4){
+      const r=p[i], g=p[i+1], b=p[i+2];
+      /* 金色：红多蓝少、而且够亮；暗红底和角落的米色都会变透明 */
+      const a = gold ? Math.max(0,Math.min(1,(r-b-52)/70))*Math.max(0,Math.min(1,(g-40)/60))
+                     : Math.max(0,Math.min(1,(Math.max(r-44,g-14,b-14)-10)/70));
+      p[i+3]=a*255;
+      if(a>0){ const k=Math.max(a,.35); p[i]=Math.min(255,44+(r-44)/k); p[i+1]=Math.min(255,14+(g-14)/k); p[i+2]=Math.min(255,14+(b-14)/k); }
+    }
     x.putImageData(d,0,0); img.onload=null; img.src=c.toDataURL('image/png');
   }catch(e){} };
   img.complete && img.naturalWidth ? go() : (img.onload=go);
 }
 document.querySelectorAll('#screen .title img').forEach(keyOut);
+/* 大屏幕的按钮：动一下鼠标才出现，3 秒后自己藏起来 */
+{ let tm; const ctrl=document.querySelector('#screen .ctrl'), scr=document.getElementById('screen');
+  addEventListener('mousemove',()=>{ ctrl.classList.add('show'); scr.classList.remove('idle-mouse'); clearTimeout(tm); tm=setTimeout(()=>{ ctrl.classList.remove('show'); scr.classList.add('idle-mouse'); },3000); }); }
 route();
 }
 </script>

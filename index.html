@@ -117,8 +117,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .count b,#idle,.toast .n,#lotto,.title p{font-family:"Noto Serif SC","Songti SC","STSong",serif}
 .title{position:absolute;top:2.6vh;left:0;right:0;text-align:center;pointer-events:none;z-index:2}
-.title .tt{height:22vh;display:block;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(to top left,transparent 0,transparent 9%,#000 17%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(to top left,transparent 0,transparent 9%,#000 17%);mask-composite:intersect}
-.title .lg{height:3.4vh;display:block;margin:.6vh auto 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.title .tt{height:28vh;display:block;margin:0 auto;mix-blend-mode:lighten}
 .title p{font-size:2vh;color:#e8c98a;margin-top:1vh;letter-spacing:.5vh;min-height:2.6vh;transition:opacity .6s}
 .title p.swap{opacity:0}
 #ys{position:absolute;left:50%;top:27vh;height:73vh;transform:translateX(-50%) scale(1.03);opacity:0;transition:opacity 2s,transform 6s ease-out;pointer-events:none;
@@ -241,7 +240,7 @@ details.panel[open] summary::after{content:"  ⌄"}
 <main id="screen" class="hidden">
   <img id="ys" src="yeesang.jpg" alt="">
   <canvas id="sky"></canvas>
-  <div class="title"><img class="tt" src="title.jpg" alt="聚是一团火，散是满天星"><img class="lg" src="logo-line.jpg" alt="启蒙运动 2027 新春晚宴"><p></p></div>
+  <div class="title"><img class="tt" src="title-full.jpg" alt="聚是一团火，散是满天星 · 启蒙运动 2027 新春晚宴"><p></p></div>
   <div class="count"><b id="cnt">0</b><span>颗星回家了</span></div>
   <div id="idle">灯亮着，位子留好了<br>等你回家</div>
   <div class="toast" id="toast"><div class="wl">✦ 欢迎回家 ✦</div><div class="n"></div><div class="w"></div><div class="c"></div></div>
@@ -905,7 +904,14 @@ function keyOut(img){
   }catch(e){} };
   img.complete && img.naturalWidth ? go() : (img.onload=go);
 }
-/* 标题直接用海报原图：背景色跟原图一样，所以不用去背 */
+/* 标题直接用海报原图（背景色跟网页一样）。只把右边那一小块米色插画抹成底色，金字完全不动 */
+(()=>{ const img=document.querySelector('#screen .tt'); const go=()=>{ try{
+  const c=document.createElement('canvas'); c.width=img.naturalWidth; c.height=img.naturalHeight; const x=c.getContext('2d'); x.drawImage(img,0,0);
+  const W=c.width, H=c.height, x0=Math.floor(W*.76), d=x.getImageData(x0,0,W-x0,H), p=d.data;
+  for(let i=0;i<p.length;i+=4){ const r=p[i],g=p[i+1],b=p[i+2]; const t=Math.max(0,Math.min(1,(r-b-48)/30));
+    p[i]=42+(r-42)*t; p[i+1]=7+(g-7)*t; p[i+2]=5+(b-5)*t; }
+  x.putImageData(d,x0,0); img.onload=null; img.src=c.toDataURL('image/jpeg',.95);
+ }catch(e){} }; img.complete&&img.naturalWidth?go():(img.onload=go); })();
 /* 大屏幕的按钮：动一下鼠标才出现，3 秒后自己藏起来 */
 { let tm; const ctrl=document.querySelector('#screen .ctrl'), scr=document.getElementById('screen');
   addEventListener('mousemove',()=>{ ctrl.classList.add('show'); scr.classList.remove('idle-mouse'); clearTimeout(tm); tm=setTimeout(()=>{ ctrl.classList.remove('show'); scr.classList.add('idle-mouse'); },3000); }); }

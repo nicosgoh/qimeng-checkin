@@ -148,15 +148,27 @@ details.panel[open] summary::after{content:"  ⌄"}
 #screen.idle-mouse{cursor:none}
 .ctrl button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#f6e7c8;border-radius:999px;padding:8px 14px;font-size:13px}
 #lotto{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse at 50% 46%,#6e1c10 0,#2a0a10 45%,#08050c 100%)}
+  background:radial-gradient(ellipse 60% 55% at 50% 48%,#4a1810 0,#2a0705 70%)}
+#lotto.hidden{display:none}
 #confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lotto .lab{font-size:2.8vh;color:#f0c868;letter-spacing:1.2vh;display:flex;align-items:center;gap:2vh}
-#lotto .lab::before,#lotto .lab::after{content:"";width:10vh;height:1px;background:linear-gradient(90deg,transparent,#d9ad5c,transparent)}
-#lotto .num{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:18vh;line-height:1.1;margin-top:2vh;
-  background:linear-gradient(180deg,#fff6dc 0%,#f0c868 55%,#b07a2a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 4vh rgba(240,180,70,.55))}
-#lotto .who{font-size:6vh;font-weight:900;color:#fff6e0;margin-top:1.2vh;min-height:7vh;text-shadow:0 0 3vh rgba(255,200,110,.5)}
-#lotto .who2{font-size:2.3vh;color:#dcc398;min-height:3vh;letter-spacing:.3vh}
-#lotto .close{margin-top:5vh;background:none;border:1px solid rgba(255,255,255,.3);color:#dcc398;border-radius:999px;padding:8px 18px;position:relative}
+#lotto .ltitle{position:absolute;top:3vh;left:50%;transform:translateX(-50%);height:14vh;mix-blend-mode:lighten;opacity:.9}
+#lotto .lab{font-size:2.2vh;color:#e2bf78;letter-spacing:1.4vh;padding-left:1.4vh;display:flex;align-items:center;gap:2.4vh}
+#lotto .lab::before,#lotto .lab::after{content:"";width:12vh;height:1px;background:linear-gradient(90deg,transparent,#d9ad5c,transparent)}
+#lotto .round{font-size:1.7vh;color:#b99a6c;letter-spacing:.6vh;margin-top:1.2vh;min-height:2.2vh}
+#lotto .num{font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;font-variant-numeric:tabular-nums;font-size:20vh;line-height:1;margin-top:3vh;letter-spacing:1vh;padding-left:1vh;
+  background:linear-gradient(180deg,#fff8e6 0%,#f3d394 45%,#c8913c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 5vh rgba(240,170,70,.45));transition:transform .25s}
+#lotto .num.pop{animation:pop .7s ease-out}
+@keyframes pop{0%{transform:scale(.92)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+#lotto .who{font-size:5vh;font-weight:600;color:#fbefd6;margin-top:2.4vh;min-height:6vh;letter-spacing:.3vh;text-shadow:0 0 3vh rgba(255,190,110,.4)}
+#lotto .who2{font-size:1.9vh;color:#c9ab7c;min-height:2.6vh;letter-spacing:.5vh;margin-top:.6vh}
+#lotto .lbtns{display:flex;gap:1.6vh;margin-top:5vh;position:relative}
+#lotto .lbtns button{font-family:inherit;font-size:1.9vh;letter-spacing:.3vh;border-radius:999px;padding:1.2vh 3.4vh;cursor:pointer;background:none;transition:background .2s,opacity .2s}
+#lotto .next{color:#2a0705;background:linear-gradient(180deg,#f6dc9c,#d6a251)!important;border:0;font-weight:600}
+#lotto .next:disabled{opacity:.45;cursor:default}
+#lotto .close{color:#c9ab7c;border:1px solid rgba(220,180,110,.35)}
+#lotto .hist{position:absolute;bottom:3.2vh;left:6vw;right:6vw;text-align:center;font-size:1.6vh;color:#b99a6c;letter-spacing:.15vh;line-height:2.2}
+#lotto .hist b{color:#e8c987;font-weight:600;margin-right:.5vh}
+#lotto .hist span{display:inline-block;margin:0 1.4vh;white-space:nowrap}
 #dlg{position:fixed;inset:0;z-index:80;background:rgba(30,15,10,.45);display:flex;align-items:center;justify-content:center;padding:16px}
 #dlg .box{background:#fff;border-radius:16px;padding:20px;width:min(440px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25)}
 #dlg .box b{display:block;font-size:17px;margin-bottom:6px}
@@ -253,11 +265,14 @@ details.panel[open] summary::after{content:"  ⌄"}
   </div>
   <div id="lotto" class="hidden">
     <canvas id="confetti"></canvas>
-    <div class="lab">新春抽奖</div>
+    <img class="ltitle" src="title-full.jpg" alt="">
+    <div class="lab">新 春 抽 奖</div>
+    <div class="round" id="lround"></div>
     <div class="num" id="lnum">000</div>
     <div class="who" id="lwho"></div>
     <div class="who2" id="lwho2"></div>
-    <button class="close" id="lclose">关闭（Esc）</button>
+    <div class="lbtns"><button class="next" id="lnext">再抽一位（空格）</button><button class="close" id="lclose">关闭（Esc）</button></div>
+    <div class="hist" id="lhist"></div>
   </div>
 </main>
 
@@ -877,31 +892,46 @@ function confetti(){
   step();
 }
 
-/* 抽奖：由资料库抽，只抽已签到、还没中过的号码 */
+/* 抽奖：由资料库抽，只抽已签到、还没中过的号码。可以一直按「再抽一位」 */
 let rolling=false;
+function lottoHistory(){
+  const L=load(), byLotto={}; L.checkins.forEach(c=>c.people.forEach(p=>byLotto[p.lotto]=p.name));
+  const list=(L.drawn||[]).slice().reverse();
+  document.getElementById('lhist').innerHTML = list.length ? '已抽出 '+list.length+' 位　' + list.slice(0,12).map(n=>`<span><b>${pad(n)}</b>${esc(byLotto[n]||'')}</span>`).join('') : '';
+  return list.length;
+}
 async function draw(){
   if(rolling) return;
   let pin = ss.getItem('qm_pin');
   if(!pin){ const v = await ask('抽奖要工作人员 PIN', '', [{label:'PIN'}]); if(!v) return; pin = v[0].trim(); }
   const L = load(); const pool=[]; L.checkins.forEach(c=>c.people.forEach(p=>{ if(!L.drawn.includes(p.lotto)) pool.push(p); }));
-  const box=document.getElementById('lotto'); box.classList.remove('hidden');
-  const num=document.getElementById('lnum'), who=document.getElementById('lwho'), who2=document.getElementById('lwho2');
-  if(!pool.length){ num.textContent='—'; who.textContent='没有可以抽的号码了'; who2.textContent=''; return; }
-  rolling=true; who.textContent=''; who2.textContent='';
+  const box=document.getElementById('lotto'); box.classList.remove('hidden'); box.querySelector('.ltitle').src=document.querySelector('#screen .tt').src;
+  const num=document.getElementById('lnum'), who=document.getElementById('lwho'), who2=document.getElementById('lwho2'), nx=document.getElementById('lnext');
+  const done=lottoHistory();
+  document.getElementById('lround').textContent = `第 ${done+1} 位幸运星`;
+  if(!pool.length){ num.textContent='—'; who.textContent='没有可以抽的号码了'; who2.textContent=''; document.getElementById('lround').textContent=''; return; }
+  rolling=true; nx.disabled=true; who.textContent=''; who2.textContent=''; num.classList.remove('pop');
   let win=null, err=null; rpc('staff_draw',{p_pin:pin}).then(w=>{win=w; ss.setItem('qm_pin',pin);}, e=>{err=e;});
-  let k=0;
-  const iv=setInterval(()=>{ num.textContent=pad(pool[Math.floor(Math.random()*pool.length)].lotto);
-    if(++k>34 && (win||err)){ clearInterval(iv); rolling=false;
+  let k=0, gap=55;
+  const tick=()=>{ num.textContent=pad(pool[Math.floor(Math.random()*pool.length)].lotto); k++;
+    if(k>22) gap*=1.12;                                         /* 慢慢停下来 */
+    if(k>30 && (win||err)){ rolling=false; nx.disabled=false;
       if(err){ num.textContent='—'; who.textContent=errText(err); return; }
-      num.textContent=pad(win.lotto); who.textContent=win.name; who2.textContent=gLabel(groupOf(win.cohort)); confetti(); poll(); } }, 70);
+      num.textContent=pad(win.lotto); void num.offsetWidth; num.classList.add('pop');
+      who.textContent=win.name; who2.textContent=gLabel(groupOf(win.cohort)); confetti();
+      poll().then(lottoHistory, lottoHistory); return; }
+    setTimeout(tick, Math.min(gap, 420)); };
+  tick();
 }
 document.getElementById('bDraw').onclick = draw;
+document.getElementById('lnext').onclick = draw;
 document.getElementById('lclose').onclick = () => document.getElementById('lotto').classList.add('hidden');
 addEventListener('keydown', e => {
   if(document.getElementById('screen').classList.contains('hidden') || !document.getElementById('dlg').classList.contains('hidden')) return;
   const k=e.key.toLowerCase();
   if(k==='f') Sky.gather(); else if(k==='w') Sky.toWord(); else if(k==='s') Sky.scatter(); else if(k==='l') draw();
   else if(k==='escape') document.getElementById('lotto').classList.add('hidden');
+  else if((k===' '||k==='enter') && !document.getElementById('lotto').classList.contains('hidden')){ e.preventDefault(); draw(); }
 });
 
 
@@ -930,11 +960,20 @@ function keyOut(img){
   for(let i=0;i<p.length;i+=4){ const r=p[i],g=p[i+1],b=p[i+2]; const t=Math.max(0,Math.min(1,(r-b-48)/30));
     p[i]=42+(r-42)*t; p[i+1]=7+(g-7)*t; p[i+2]=5+(b-5)*t; }
   x.putImageData(d,x0,0);
-  { const L=Math.round(W*.235), Rr=Math.round(W*.52), T=Math.round(H*.72), B=Math.round(H*.86), e=x.getImageData(L,T,Rr-L,B-T), q=e.data, ew=Rr-L;
-    for(let yy=0;yy<B-T;yy++) for(let xx=0;xx<ew;xx++){ const X=L+xx, Y=T+yy, u=(X-W*.34)/(W*.115);
-      const edge=H*.848 - H*.04*u*u - H*.012*Math.sin(X*.045) - H*.008*Math.sin(X*.13+1);   /* 弯弯的下缘 */
-      const t=Math.max(0,Math.min(1,(edge-Y)/(H*.05))), k=t*t*(3-2*t), o=(yy*ew+xx)*4;
-      q[o]=42+(q[o]-42)*k; q[o+1]=7+(q[o+1]-7)*k; q[o+2]=5+(q[o+2]-5)*k; }
+  /* 「散」下面：字完全保留，只把浅黄色的光晕修成贴着笔画边缘的弧线 */
+  { const L=Math.round(W*.235), Rr=Math.round(W*.53), T=Math.round(H*.7), B=Math.round(H*.87), ew=Rr-L, eh=B-T, e=x.getImageData(L,T,ew,eh), q=e.data;
+    const stroke=new Uint8Array(ew*eh), dist=new Float32Array(ew*eh);
+    for(let k=0;k<ew*eh;k++){ const r=q[k*4], g=q[k*4+1]; stroke[k] = (r>130 && g/r<.8) ? 1 : 0; dist[k]=stroke[k]?0:1e9; }
+    /* 每一点离笔画多远（两次扫描） */
+    for(let y=0;y<eh;y++) for(let xx=0;xx<ew;xx++){ const k=y*ew+xx; let d=dist[k];
+      if(xx>0) d=Math.min(d,dist[k-1]+1); if(y>0){ d=Math.min(d,dist[k-ew]+1); if(xx>0) d=Math.min(d,dist[k-ew-1]+1.41); if(xx<ew-1) d=Math.min(d,dist[k-ew+1]+1.41); } dist[k]=d; }
+    for(let y=eh-1;y>=0;y--) for(let xx=ew-1;xx>=0;xx--){ const k=y*ew+xx; let d=dist[k];
+      if(xx<ew-1) d=Math.min(d,dist[k+1]+1); if(y<eh-1){ d=Math.min(d,dist[k+ew]+1); if(xx<ew-1) d=Math.min(d,dist[k+ew+1]+1.41); if(xx>0) d=Math.min(d,dist[k+ew-1]+1.41); } dist[k]=d; }
+    const y0=H*.775, y1=H*.83, s2=v=>v<=0?0:v>=1?1:v*v*(3-2*v);
+    for(let y=0;y<eh;y++){ const Y=T+y, w=s2((Y-y0)/(y1-y0)); if(w<=0) continue;
+      for(let xx=0;xx<ew;xx++){ const k=y*ew+xx; if(stroke[k]) continue;
+        const keep=1-s2((dist[k]-3)/(W*.012)), f=1-w*(1-keep), o=k*4;
+        q[o]=42+(q[o]-42)*f; q[o+1]=7+(q[o+1]-7)*f; q[o+2]=5+(q[o+2]-5)*f; } }
     x.putImageData(e,L,T); }
   img.onload=null; img.src=c.toDataURL('image/jpeg',.95);
  }catch(e){} }; img.complete&&img.naturalWidth?go():(img.onload=go); })();
